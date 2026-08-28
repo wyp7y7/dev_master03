@@ -14,7 +14,7 @@ def notify_appointment(appt: Appointment) -> None:
         return
     try:
         msg = EmailMessage()
-        msg["Subject"] = f"[TP高定工坊] 新{appt.type}：{appt.name}"
+        msg["Subject"] = f"[云栖高定] 新{appt.type}：{appt.name}"
         msg["From"] = settings.MAIL_FROM
         msg["To"] = settings.MAIL_TO
         msg.set_content(

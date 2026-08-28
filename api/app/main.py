@@ -37,7 +37,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="TP高定工坊 后台 API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="云栖高定 后台 API", version="1.0.0", lifespan=lifespan)
 
 # CORS
 if settings.CORS_ORIGINS == ["*"]:
@@ -79,7 +79,7 @@ for r in (
 
 @app.get("/")
 def root():
-    return {"name": "TP高定工坊 API", "version": "1.0.0", "docs": "/docs"}
+    return {"name": "云栖高定 API", "version": "1.0.0", "docs": "/docs"}
 
 
 # 前台官网单文件首页：通过 /index.html（或 /static/index.html）访问

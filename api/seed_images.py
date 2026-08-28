@@ -316,7 +316,7 @@ def write_manual_manifest(downloaded: list[dict], failed_slots: list[dict]) -> N
 # --------------------------------------------------------------------------- #
 def main() -> None:
     print("=" * 60)
-    print("TP高定工坊 · 图片种子脚本")
+    print("云栖高定 · 图片种子脚本")
     print("=" * 60)
     print(f"图片源："
           + ("Unsplash API" if UNSPLASH_KEY else "")

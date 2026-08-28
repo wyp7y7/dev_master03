@@ -14,7 +14,7 @@ router = APIRouter(prefix="/api", tags=["站点设置"])
 def get_settings(db: Session = Depends(get_db)):
     """
     响应示例：
-    { "settings": { "brand_name": "TP高定工坊", "address": "上海市…", "phone": "…", "email": "…", "wechat": "…", "xiaohongshu": "…", "weibo": "…", "instagram": "…", "copyright": "© …", "icp": "沪ICP备…号" } }
+    { "settings": { "brand_name": "云栖高定", "address": "广州市黄浦区…", "phone": "…", "email": "…", "wechat": "…", "xiaohongshu": "…", "weibo": "…", "instagram": "…", "copyright": "© …", "icp": "沪ICP备…号" } }
     """
     rows = db.query(models.SiteSetting).all()
     return {"settings": {r.key: r.value for r in rows}}

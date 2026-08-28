@@ -1,5 +1,5 @@
 -- ============================================================
--- TP高定工坊 · PostgreSQL 建表脚本（对应 PRD §8.4）
+-- 云栖高定 · PostgreSQL 建表脚本（对应 PRD §8.4）
 -- 执行： psql -U <user> -d <db> -f sql/init.sql
 -- 说明：MVP 也可不改此脚本，由 app 启动时 AUTO_CREATE_TABLES=true 自动建表；
 --       本脚本为生产环境提供更完整的索引（含 JSONB GIN）。

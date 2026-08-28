@@ -181,6 +181,29 @@
   .media-cell .m-cat{font-size:12px;color:var(--ink2)}
   .media-cell .m-name{font-size:12px;color:var(--ink3);word-break:break-all;margin:4px 0 8px}
 
+  /* 系列封面图上传控件 */
+  .cover-preview{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .cover-preview img{width:200px;height:200px;object-fit:cover;border:1px solid var(--border);border-radius:10px;background:#faf8f4}
+  .cover-actions{display:flex;gap:8px;align-items:center}
+  .cover-url{font-size:12px;color:var(--ink3);word-break:break-all;max-width:100%}
+  .cover-upload{display:flex;gap:10px;align-items:center}
+  .cover-upload input[type=file]{font-size:13px}
+
+  /* 通用多图上传控件（作品图片 / 内容图片） */
+  .gal{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+  .gal-item{position:relative;width:96px;height:96px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#faf8f4}
+  .gal-item img{width:100%;height:100%;object-fit:cover;display:block}
+  .gal-del{position:absolute;top:2px;right:2px;width:20px;height:20px;border:none;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:20px;padding:0;cursor:pointer}
+  .gal-add{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .gal-add input[type=file]{font-size:13px}
+  .gal-hint{font-size:12px;color:var(--ink3)}
+  /* 拖拽排序视觉反馈 */
+  .gal-wrap{display:block}
+  .gal-item{cursor:grab;user-select:none;transition:transform .22s ease, opacity .2s ease}
+  .gal-item.dragging{opacity:.4;cursor:grabbing}
+  .gal-item.insert-before::before{content:"";position:absolute;left:-6px;top:4px;bottom:4px;width:3px;background:var(--gold);border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+  .gal.insert-end::after{content:"";align-self:stretch;width:3px;background:var(--gold);border-radius:2px;margin-left:2px}
+
   /* 分页 */
   .pager{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:12px;flex-wrap:wrap}
   .pg-info{font-size:13px;color:var(--ink3)}
@@ -570,11 +593,15 @@ async function loadContent(pageKey){
             <div class="field"><label>标题 title</label><input data-k="title" value="${esc(b.title)}"></div>
           </div>
           <div class="field" style="margin-top:12px"><label>正文 content</label><textarea data-k="content">${esc(b.content)}</textarea></div>
-          <div class="field" style="margin-top:12px"><label>图片 images（每行一个 URL）</label><textarea data-k="images">${(b.images||[]).join("\n")}</textarea></div>
+          <div class="field" style="margin-top:12px"><label>图片 images</label>
+            <div id="ct_img_box_${b.id}"></div>
+            <textarea data-k="images" id="ct_img_val_${b.id}" hidden>${(b.images||[]).join("\n")}</textarea>
+          </div>
           <div class="row-actions" style="margin-top:12px">
             <button class="btn sm" onclick="saveContent('${pageKey}',${b.id},this)">保存此区块</button>
           </div>
         </div>`).join("");
+      blocks.forEach(b=> setupGallery("ct_img_box_"+b.id, "ct_img_val_"+b.id, {endpoint:"/api/media/upload", category:"品牌图"}));
     }
   }catch(e){ body.innerHTML = `<div class="card"><div class="empty">加载失败：${esc(e.message)}</div></div>`; }
 }
@@ -637,9 +664,13 @@ async function editSeries(id){
       <div class="field"><label>状态</label><select id="s_status"><option value="online"${s.status==="online"?" selected":""}>上架</option><option value="offline"${s.status==="offline"?" selected":""}>下架</option></select></div>
     </div>
     <div class="field" style="margin-top:12px"><label>描述</label><textarea id="s_desc">${esc(s.description||"")}</textarea></div>
-    <div class="field" style="margin-top:12px"><label>封面图 URL</label><input id="s_cover" value="${esc(s.cover||"")}"></div>
+    <div class="field" style="margin-top:12px"><label>封面图</label>
+      <div id="coverBox"></div>
+      <input type="hidden" id="s_cover" value="${esc(s.cover||"")}">
+    </div>
     <div class="actions"><button class="btn ghost sm" onclick="closeModal()">取消</button>
     <button class="btn sm" onclick="submitSeries(${id})">保存</button></div>`);
+  renderCoverUploader();
 }
 async function submitSeries(id){
   const payload={ name:$("#s_name").value.trim(), slug:$("#s_slug").value.trim(), scene:$("#s_scene").value.trim()||null,
@@ -651,6 +682,178 @@ async function submitSeries(id){
     closeModal(); toast("已保存"); loadSeries();
   }catch(e){ toast(e.message,true); }
 }
+
+/* 系列封面图上传控件：有值显示图片，无值显示上传控件 */
+function renderCoverUploader(){
+  const box=$("#coverBox"); if(!box) return;
+  const val=$("#s_cover").value.trim();
+  if(val){
+    box.innerHTML=`<div class="cover-preview">
+      <img src="${esc(val)}" alt="封面图预览">
+      <div class="cover-actions">
+        <label class="btn sm">更换图片<input type="file" id="cover_file" accept="image/*" hidden onchange="onCoverFileChange()"></label>
+        <button class="btn sm ghost" onclick="clearCover()">移除</button>
+      </div>
+      <div class="cover-url">${esc(val)}</div>
+    </div>`;
+  }else{
+    box.innerHTML=`<div class="cover-upload">
+      <input type="file" id="cover_file" accept="image/*">
+      <button class="btn sm" id="coverUploadBtn" onclick="uploadSeriesCover()">上传</button>
+    </div>`;
+  }
+}
+function onCoverFileChange(){ const f=$("#cover_file"); if(f && f.files && f.files[0]) uploadSeriesCover(); }
+async function uploadSeriesCover(){
+  const f=$("#cover_file").files[0];
+  if(!f){ toast("请先选择图片",true); return; }
+  const fd=new FormData(); fd.append("category","作品图"); fd.append("file",f);
+  const btn=$("#coverUploadBtn"); if(btn){ btn.disabled=true; btn.textContent="上传中…"; }
+  try{
+    const res=await api("POST","/api/media/upload",{body:fd,isForm:true});
+    $("#s_cover").value=res&&res.url?res.url:"";
+    renderCoverUploader();
+    toast("封面上传成功");
+  }catch(e){ toast(e.message,true); }
+  finally{ const b=$("#coverUploadBtn"); if(b){ b.disabled=false; b.textContent="上传"; } }
+}
+function clearCover(){ $("#s_cover").value=""; renderCoverUploader(); }
+
+/* 通用多图上传控件：有图显示缩略图(可删除)，未满显示添加上传控件 */
+window.__gal = {};
+function setupGallery(boxId, hiddenId, opts){
+  window.__gal[boxId] = Object.assign({endpoint:"/api/media/upload", category:"作品图", max:0}, opts||{});
+  renderGallery(boxId, hiddenId);
+}
+function renderGallery(boxId, hiddenId){
+  const o = window.__gal[boxId] || {endpoint:"/api/media/upload", category:"作品图", max:0};
+  const box = document.getElementById(boxId); if(!box) return;
+  const hidden = document.getElementById(hiddenId);
+  let arr = (hidden.value||"").split("\n").map(s=>s.trim()).filter(Boolean);
+  let h = '<div class="gal-wrap" ondragover="galDragOverEnd(\''+boxId+'\',\''+hiddenId+'\',event)" ondrop="galDropEnd(\''+boxId+'\',\''+hiddenId+'\',event)">';
+  h += '<div class="gal">';
+  arr.forEach((u,i)=>{
+    h += `<div class="gal-item" draggable="true" data-i="${i}" `
+       + `ondragstart="galDragStart('${boxId}','${hiddenId}',${i},event)" `
+       + `ondragend="galDragEnd(event)" `
+       + `ondragover="galDragOverItem('${boxId}','${hiddenId}',${i},event)" `
+       + `ondrop="galDropItem('${boxId}','${hiddenId}',${i},event)">`
+       + `<img src="${esc(u)}" alt="图片${i+1}" draggable="false">`
+       + `<button type="button" class="gal-del" onclick="galRemove('${boxId}','${hiddenId}',${i})">×</button></div>`;
+  });
+  h += '</div>';
+  if(!o.max || arr.length < o.max){
+    h += `<div class="gal-add">
+      <input type="file" id="${boxId}_file" accept="image/*" onchange="galFileChanged('${boxId}','${hiddenId}')">
+      <button type="button" class="btn sm" onclick="galUpload('${boxId}','${hiddenId}')">上传</button>
+      ${o.max?`<span class="gal-hint">最多 ${o.max} 张（已 ${arr.length}）</span>`:""}
+    </div>`;
+  }
+  h += '</div>';
+  box.innerHTML = h;
+}
+function galArr(hiddenId){ const h=document.getElementById(hiddenId); return (h.value||"").split("\n").map(s=>s.trim()).filter(Boolean); }
+function galSet(hiddenId, arr){ document.getElementById(hiddenId).value = arr.join("\n"); }
+function galRemove(boxId, hiddenId, i){ const a=galArr(hiddenId); a.splice(i,1); galSet(hiddenId,a); renderGallery(boxId, hiddenId); }
+function galFileChanged(boxId, hiddenId){ const f=document.getElementById(boxId+"_file"); if(f && f.files && f.files[0]) galUpload(boxId, hiddenId); }
+async function galUpload(boxId, hiddenId){
+  const o = window.__gal[boxId] || {endpoint:"/api/media/upload", category:"作品图", max:0};
+  const inp = document.getElementById(boxId+"_file"); const f = inp && inp.files[0];
+  if(!f){ toast("请先选择图片",true); return; }
+  const arr = galArr(hiddenId);
+  if(o.max && arr.length >= o.max){ toast("已达上限 "+o.max+" 张",true); return; }
+  const fd = new FormData(); fd.append("file", f); if(o.category) fd.append("category", o.category);
+  try{
+    const res = await api("POST", o.endpoint, {body:fd, isForm:true});
+    arr.push(res && res.url ? res.url : "");
+    galSet(hiddenId, arr);
+    renderGallery(boxId, hiddenId);
+    toast("上传成功");
+  }catch(e){ toast(e.message,true); }
+}
+
+/* ---- 多图拖拽排序：HTML5 Drag and Drop 原生实现，不依赖第三方库 ---- */
+let __galDragFrom = -1;
+function galDragStart(boxId, hiddenId, i, ev){
+  __galDragFrom = i;
+  ev.dataTransfer.effectAllowed = "move";
+  try{ ev.dataTransfer.setData("text/plain", String(i)); }catch(e){}
+  const el = ev.currentTarget;
+  galClearInsert();
+  requestAnimationFrame(()=>{ if(el) el.classList.add("dragging"); });
+}
+function galDragOverItem(boxId, hiddenId, i, ev){
+  ev.preventDefault(); ev.stopPropagation();
+  ev.dataTransfer.dropEffect = "move";
+  galClearInsert();
+  const el = ev.currentTarget;
+  if(el) el.classList.add("insert-before");
+}
+function galDropItem(boxId, hiddenId, i, ev){
+  ev.preventDefault(); ev.stopPropagation();
+  galDoReorder(boxId, hiddenId, i);
+}
+function galDragOverEnd(boxId, hiddenId, ev){
+  ev.preventDefault();
+  ev.dataTransfer.dropEffect = "move";
+  galClearInsert();
+  const gal = ev.currentTarget.querySelector(".gal");
+  if(gal) gal.classList.add("insert-end");
+}
+function galDropEnd(boxId, hiddenId, ev){
+  ev.preventDefault();
+  galDoReorder(boxId, hiddenId, galArr(hiddenId).length);
+}
+function galDoReorder(boxId, hiddenId, to){
+  const box = document.getElementById(boxId);
+  if(!box) return;
+  const arr = galArr(hiddenId);
+  const from = __galDragFrom;
+  if(from < 0) return;
+  // FLIP：记录重排前每张图的屏幕位置
+  const oldRects = {};
+  box.querySelectorAll(".gal-item img").forEach((img,i)=>{ if(arr[i]!=null) oldRects[arr[i]] = img.getBoundingClientRect(); });
+  // 重排数组（to = 插入到索引 to 之前；to === 长度时表示末尾）
+  const item = arr.splice(from, 1)[0];
+  let idx = to;
+  if(from < to) idx = to - 1;
+  if(idx < 0) idx = 0;
+  if(idx > arr.length) idx = arr.length;
+  arr.splice(idx, 0, item);
+  galSet(hiddenId, arr);
+  galClearInsert();
+  renderGallery(boxId, hiddenId);
+  // FLIP：从旧位置平滑过渡到新位置
+  box.querySelectorAll(".gal-item").forEach((el)=>{
+    const img = el.querySelector("img");
+    const key = img ? img.getAttribute("src") : null;
+    const oldR = oldRects[key];
+    if(oldR){
+      const newR = el.getBoundingClientRect();
+      const dx = oldR.left - newR.left, dy = oldR.top - newR.top;
+      if(dx || dy){
+        el.style.transition = "none";
+        el.style.transform = `translate(${dx}px,${dy}px)`;
+        requestAnimationFrame(()=>{
+          el.style.transition = "transform .22s ease";
+          el.style.transform = "translate(0,0)";
+        });
+      }
+    }
+  });
+  __galDragFrom = -1;
+}
+function galDragEnd(ev){
+  const el = ev.currentTarget;
+  if(el) el.classList.remove("dragging");
+  galClearInsert();
+  __galDragFrom = -1;
+}
+function galClearInsert(){
+  document.querySelectorAll(".gal-item.insert-before").forEach(e=>e.classList.remove("insert-before"));
+  document.querySelectorAll(".gal.insert-end").forEach(e=>e.classList.remove("insert-end"));
+}
+
 async function delSeries(id){ if(!confirm("确认删除该系列？"))return; try{ await api("DELETE","/api/series/"+id); toast("已删除"); loadSeries(); }catch(e){ toast(e.message,true); } }
 
 async function loadWorks(){
@@ -684,9 +887,12 @@ async function editWork(id){
       <div class="field"><label>排序</label><input id="w_sort" type="number" value="${s.sort_order??0}"></div>
     </div>
     <div class="field" style="margin-top:12px"><label>工艺亮点（逗号分隔）</label><input id="w_craft" value="${esc((s.craft_highlights||[]).join("，"))}"></div>
-    <div class="field" style="margin-top:12px"><label>图片 images（每行一个 URL）</label><textarea id="w_images">${(s.images||[]).join("\n")}</textarea></div>
+    <div class="field" style="margin-top:12px"><label>图片 images</label>
+      <div id="w_images_box"></div>
+      <textarea id="w_images" hidden>${(s.images||[]).join("\n")}</textarea></div>
     <div class="actions"><button class="btn ghost sm" onclick="closeModal()">取消</button>
     <button class="btn sm" onclick="submitWork(${id})">保存</button></div>`);
+  setupGallery("w_images_box","w_images",{endpoint:"/api/media/upload",category:"作品图"});
 }
 async function submitWork(id){
   const payload={ name:$("#w_name").value.trim(), series_id:$("#w_series").value?parseInt($("#w_series").value):null,

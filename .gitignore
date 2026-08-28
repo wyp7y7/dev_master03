@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.dylib
+*.dll
+
+# 虚拟环境
+.venv/
+venv/
+ENV/
+env/
+
+# 数据库
+*.db
+*.db-journal
+*.db.bak*
+
+# 日志
+*.log
+server.log
+
+# 环境变量
+.env
+.env.local
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.temp
+*.bak
+
+# WorkBuddy
+.workbuddy/
+
+# 上传图片（可选：如果希望老师看到图片，可以删除这行）
+# api/static/uploads/
+# api/static/references/

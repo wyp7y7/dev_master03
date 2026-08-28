@@ -48,7 +48,7 @@
     grid-template-columns:1fr auto 1fr;
     align-items:center;
     padding:0 32px;
-    min-height:100px;   /* 进一步提高导航栏高度，增强舒展度与呼吸感，接近 Caroline Castigliano 比例 */
+    min-height:110px;   /* 进一步提高导航栏高度，增强舒展度与呼吸感，与 Hero 大图比例更协调 */
   }
   /* 品牌名：移至导航栏左侧（原布局位置），保留 Noto Serif SC 衬线大字与深灰 #1A1A1A；不换行以免挤压菜单 */
   .nav-brand{font-family:"Noto Serif SC",serif;font-size:32px;font-weight:700;letter-spacing:.14em;color:#1A1A1A;cursor:pointer;white-space:nowrap;justify-self:start}
@@ -517,8 +517,8 @@
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">COLLECTIONS</div>
-          <h2>精选作品</h2>
-          <p class="lead">每一件皆为一人一版的孤品，以下为各场景中的代表之作。</p>
+          <h2 id="featuredTitle">精选作品</h2>
+          <p class="lead" id="featuredLead">每一件皆为一人一版的孤品，以下为各场景中的代表之作。</p>
         </div>
         <div class="grid grid-3" id="homeWorks"></div>
         <div style="text-align:center;margin-top:36px">
@@ -549,9 +549,9 @@
         <div class="home-split img-right">
           <div class="home-text">
             <div class="eyebrow">THE JOURNEY</div>
-            <h2>从咨询到交付的定制旅程</h2>
+            <h2 id="journeyGuideTitle">从咨询到交付的定制旅程</h2>
             <div class="gold-rule"></div>
-            <p class="lead">四步之间，是与你共度的匠心时光。每一次相见，都为更接近那个独属于你的自己。</p>
+            <p class="lead" id="journeyGuideLead">四步之间，是与你共度的匠心时光。每一次相见，都为更接近那个独属于你的自己。</p>
             <div class="journey-flow">
               <span>咨询</span><span class="arrow">→</span><span>量体</span><span class="arrow">→</span><span>试穿</span><span class="arrow">→</span><span>交付</span>
             </div>
@@ -587,10 +587,11 @@
   <!-- 品牌故事 -->
   <section class="page" id="page-story">
     <!-- 内页 Hero 大图：品牌故事开场视觉；图片铺满宽度、约 54vh；标题叠加居中；#FFFFFF 兜底 + 半透明白色遮罩保证文字可读 -->
-    <section class="page-hero" style="background-image:url('/static/uploads/m_65669c5fb9454323b916892d00622a50.jpg')">
+    <section class="page-hero" data-section="story-hero" style="background-image:url('/static/uploads/m_65669c5fb9454323b916892d00622a50.jpg')">
       <div class="page-hero-inner">
         <div class="eyebrow">Our Story</div>
-        <h1>品牌故事</h1>
+        <h1 data-section="story-hero-title">品牌故事</h1>
+        <p data-section="story-hero-content" style="display:none"></p>
         <div class="gold-rule center"></div>
       </div>
     </section>
@@ -641,17 +642,18 @@
   <!-- 礼服作品 -->
   <section class="page" id="page-works">
     <!-- 内页 Hero 大图：礼服作品开场视觉；图片铺满宽度、约 54vh；标题叠加居中；#FFFFFF 兜底 + 半透明白色遮罩保证文字可读 -->
-    <section class="page-hero" style="background-image:url('/static/uploads/m_d3bfef7397464793b3e700a317f9bbed.jpg')">
+    <section class="page-hero" data-section="works-hero" style="background-image:url('/static/uploads/m_d3bfef7397464793b3e700a317f9bbed.jpg')">
       <div class="page-hero-inner">
         <div class="eyebrow">Collections</div>
-        <h1>礼服作品</h1>
+        <h1 data-section="works-hero-title">礼服作品</h1>
+        <p data-section="works-hero-content" style="display:none"></p>
         <div class="gold-rule center"></div>
       </div>
     </section>
     <section class="block" style="padding-top:56px">
       <div class="container">
         <div class="section-head">
-          <p>专注女款高定礼服，按场景分类：婚礼 / 红毯 / 晚宴 / 典礼，不设男款。</p>
+          <p id="worksHeadline">专注女款高定礼服，按场景分类：婚礼 / 红毯 / 晚宴 / 典礼，不设男款。</p>
         </div>
         <div class="tabs" id="workTabs">
           <button class="tab active" data-scene="婚礼">婚礼</button>
@@ -681,17 +683,18 @@
   <!-- 定制旅程 -->
   <section class="page" id="page-journey">
     <!-- 内页 Hero 大图：定制旅程开场视觉；图片铺满宽度、约 54vh；标题叠加居中；#FFFFFF 兜底 + 半透明白色遮罩保证文字可读 -->
-    <section class="page-hero" style="background-image:url('/static/uploads/m_b90f732186ca4e2b8d08081f600efac6.jpg')">
+    <section class="page-hero" data-section="journey-hero" style="background-image:url('/static/uploads/m_b90f732186ca4e2b8d08081f600efac6.jpg')">
       <div class="page-hero-inner">
         <div class="eyebrow">Bespoke Journey</div>
-        <h1>定制旅程</h1>
+        <h1 data-section="journey-hero-title">定制旅程</h1>
+        <p data-section="journey-hero-content" style="display:none"></p>
         <div class="gold-rule center"></div>
       </div>
     </section>
     <section class="block" style="padding-top:56px">
       <div class="container">
         <div class="section-head">
-          <p>四步之间，是与你共度的匠心时光。每一次相见，都为更接近那个独属于你的自己。</p>
+          <p id="journeyHeadline">四步之间，是与你共度的匠心时光。每一次相见，都为更接近那个独属于你的自己。</p>
         </div>
         <div class="journey" style="margin-top:30px">
           <div class="step" id="sec-step1">
@@ -729,10 +732,11 @@
   <!-- 联系我们 -->
   <section class="page" id="page-contact">
     <!-- 内页 Hero 大图：联系我们开场视觉；图片铺满宽度、约 54vh；标题叠加居中；#F5F0E8 兜底 + 半透明白色遮罩保证文字可读（与品牌故事/定制旅程/礼服作品 Hero 风格一致） -->
-    <section class="page-hero" style="background-image:url('/static/uploads/m_65669c5fb9454323b916892d00622a50.jpg');background-color:#FFFFFF">
+    <section class="page-hero" data-section="contact-hero" style="background-image:url('/static/uploads/m_65669c5fb9454323b916892d00622a50.jpg');background-color:#FFFFFF">
       <div class="page-hero-inner">
         <div class="eyebrow">VISIT US</div>
-        <h1>联系我们</h1>
+        <h1 data-section="contact-hero-title">联系我们</h1>
+        <p data-section="contact-hero-content" style="display:none"></p>
         <div class="gold-rule center"></div>
       </div>
     </section>
@@ -757,7 +761,7 @@
           <div class="eyebrow">Visit Us</div>
           <h2>联系我们</h2>
           <div class="gold-rule center"></div>
-          <p>欢迎预约到访工坊，与我们聊聊你的礼服。</p>
+          <p id="contactHeadline">欢迎预约到访工坊，与我们聊聊你的礼服。</p>
         </div>
         <div class="contact-info">
           <div class="row" id="sec-address">
@@ -872,6 +876,9 @@ function renderGrid(containerId, list) {
   // 拉取后台可编辑内容（content_block），覆盖静态默认文案
   renderHomeContent();
   renderStoryContent();
+  renderWorksContent();
+  renderJourneyContent();
+  renderContactContent();
 
   // 关注我们：右侧 3 张社交卡片（工坊日常风格）已在 HTML 静态渲染，无需 JS 注入（原 #socialWall 占位逻辑已移除）
 
@@ -1083,8 +1090,20 @@ async function renderHomeContent(){
     if(social){
       if(social.content){ const el=document.getElementById('socialContent'); if(el) el.textContent = social.content; }
     }
+    // featured：首页精选作品区标题+描述
+    const featured = map['featured'];
+    if(featured){
+      if(featured.title){ const el=document.getElementById('featuredTitle'); if(el) el.textContent = featured.title; }
+      if(featured.content){ const el=document.getElementById('featuredLead'); if(el) el.textContent = featured.content; }
+    }
+    // journey_guide：首页定制旅程引导区标题+描述
+    const journeyGuide = map['journey_guide'];
+    if(journeyGuide){
+      if(journeyGuide.title){ const el=document.getElementById('journeyGuideTitle'); if(el) el.textContent = journeyGuide.title; }
+      if(journeyGuide.content){ const el=document.getElementById('journeyGuideLead'); if(el) el.textContent = journeyGuide.content; }
+    }
     // 渲染其它未在固定槽位映射的后台区块，避免新增内容“前台看不到”
-    const known = ['hero','craft','social'];
+    const known = ['hero','craft','social','featured','journey_guide'];
     const extra = (blocks||[]).filter(b=>!known.includes(b.section_key));
     const host = document.getElementById('extraContent');
     if(host){
@@ -1108,6 +1127,15 @@ async function renderStoryContent(){
     const blocks = await res.json();
     const map = {};
     (blocks||[]).forEach(b=>{ map[b.section_key] = b; });
+    // story/hero：品牌故事页 Hero 大图 + 标题 + 副标题
+    const hero = map['hero'];
+    if(hero){
+      const section = document.querySelector('[data-section="story-hero"]');
+      const imgs = Array.isArray(hero.images) ? hero.images : [];
+      if(section && imgs.length){ section.style.backgroundImage = `url(${escHtml(imgs[0])})`; }
+      if(hero.title){ const el=document.querySelector('[data-section="story-hero-title"]'); if(el) el.textContent = hero.title; }
+      if(hero.content){ const el=document.querySelector('[data-section="story-hero-content"]'); if(el){ el.textContent = hero.content; el.style.display=''; } }
+    }
     // heritage / aesthetics：标题 + 段落，按 data-section 覆盖
     ['heritage','aesthetics'].forEach(key=>{
       const b = map[key];
@@ -1182,6 +1210,83 @@ function parseMaterialCards(s){
     }
   }catch(_){}
   return null;
+}
+
+/* ---------- 礼服作品页可编辑内容（content_block，公共接口） ---------- */
+async function renderWorksContent(){
+  try{
+    const res = await fetch('/api/content/works');
+    if(!res.ok) return;                       // 公共接口失败则保留静态默认文案
+    const blocks = await res.json();
+    const map = {};
+    (blocks||[]).forEach(b=>{ map[b.section_key] = b; });
+    // works/hero：Hero 大图 + 标题 + 描述
+    const hero = map['hero'];
+    if(hero){
+      const section = document.querySelector('[data-section="works-hero"]');
+      const imgs = Array.isArray(hero.images) ? hero.images : [];
+      if(section && imgs.length){ section.style.backgroundImage = `url(${escHtml(imgs[0])})`; }
+      if(hero.title){ const el=document.querySelector('[data-section="works-hero-title"]'); if(el) el.textContent = hero.title; }
+      if(hero.content){ const el=document.querySelector('[data-section="works-hero-content"]'); if(el){ el.textContent = hero.content; el.style.display=''; } }
+      if(hero.content){ const el=document.getElementById('worksHeadline'); if(el) el.textContent = hero.content; }
+    }
+  }catch(e){ console.warn('礼服作品页内容加载失败，使用静态默认文案：', e); }
+}
+
+/* ---------- 定制旅程页可编辑内容（content_block，公共接口） ---------- */
+async function renderJourneyContent(){
+  try{
+    const res = await fetch('/api/content/journey');
+    if(!res.ok) return;                       // 公共接口失败则保留静态默认文案
+    const blocks = await res.json();
+    const map = {};
+    (blocks||[]).forEach(b=>{ map[b.section_key] = b; });
+    // journey/hero：Hero 大图 + 标题 + 描述
+    const hero = map['hero'];
+    if(hero){
+      const section = document.querySelector('[data-section="journey-hero"]');
+      const imgs = Array.isArray(hero.images) ? hero.images : [];
+      if(section && imgs.length){ section.style.backgroundImage = `url(${escHtml(imgs[0])})`; }
+      if(hero.title){ const el=document.querySelector('[data-section="journey-hero-title"]'); if(el) el.textContent = hero.title; }
+      if(hero.content){ const el=document.querySelector('[data-section="journey-hero-content"]'); if(el){ el.textContent = hero.content; el.style.display=''; } }
+      if(hero.content){ const el=document.getElementById('journeyHeadline'); if(el) el.textContent = hero.content; }
+    }
+    // step1-4：标题 + 描述（后台内容管理中已存在的 4 个步骤区块）
+    ['step1','step2','step3','step4'].forEach(key=>{
+      const b = map[key]; if(!b) return;
+      const step = document.getElementById('sec-'+key); if(!step) return;
+      if(b.title){ const h3=step.querySelector('h3'); if(h3) h3.textContent = b.title; }
+      if(b.content){ const p=step.querySelector('p'); if(p) p.textContent = b.content; }
+    });
+  }catch(e){ console.warn('定制旅程页内容加载失败，使用静态默认文案：', e); }
+}
+
+/* ---------- 联系我们页可编辑内容（content_block，公共接口） ---------- */
+async function renderContactContent(){
+  try{
+    const res = await fetch('/api/content/contact');
+    if(!res.ok) return;                       // 公共接口失败则保留静态默认文案
+    const blocks = await res.json();
+    const map = {};
+    (blocks||[]).forEach(b=>{ map[b.section_key] = b; });
+    // contact/hero：Hero 大图 + 标题 + 描述
+    const hero = map['hero'];
+    if(hero){
+      const section = document.querySelector('[data-section="contact-hero"]');
+      const imgs = Array.isArray(hero.images) ? hero.images : [];
+      if(section && imgs.length){ section.style.backgroundImage = `url(${escHtml(imgs[0])})`; }
+      if(hero.title){ const el=document.querySelector('[data-section="contact-hero-title"]'); if(el) el.textContent = hero.title; }
+      if(hero.content){ const el=document.querySelector('[data-section="contact-hero-content"]'); if(el){ el.textContent = hero.content; el.style.display=''; } }
+      if(hero.content){ const el=document.getElementById('contactHeadline'); if(el) el.textContent = hero.content; }
+    }
+    // info：工坊环境图（content_block.images 与 contact.info 同源）
+    const info = map['info'];
+    if(info){
+      const imgs = Array.isArray(info.images) ? info.images : [];
+      const photos = document.querySelectorAll('#sec-env .workshop-photo img');
+      photos.forEach((img,i)=>{ if(imgs[i]) img.src = imgs[i]; });
+    }
+  }catch(e){ console.warn('联系我们页内容加载失败，使用静态默认文案：', e); }
 }
 
 /* ---------- BOOKING FORM TEMPLATE ---------- */
