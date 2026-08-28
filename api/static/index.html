@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>云栖高定 · 高定礼服品牌官网</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --ink:#1A1A1A;
+    --gold:#C9A96E;
+    --gold-soft:#d9c39a;
+    --line:rgba(26,26,26,.12);
+    --card:#FFFFFF;
+    --muted:#6b6256;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei",-apple-system,system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px;font-weight:300;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,.serif{
+    font-family:"Noto Serif SC","Songti SC",STSong,serif;
+    font-weight:300;letter-spacing:.02em;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px}
+  .eyebrow{color:var(--gold);letter-spacing:.32em;text-transform:uppercase;font-size:12px;font-family:"Noto Serif SC",serif}
+  .gold-rule{width:64px;height:1px;background:var(--gold);margin:20px 0}
+  .gold-rule.center{margin:20px auto}
+
+  /* ---------- NAV（仿 Caroline Castigliano：品牌名居上、菜单居中、纯白背景 + 浅灰分隔线） ---------- */
+  /* 导航容器：固定顶部；纯白背景（取消毛玻璃半透明）；底部 1px 浅灰分隔线，与下方轮播 Hero 形成明显色差 */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:#FFFFFF;
+    border-bottom:1px solid #E8E3D8;
+  }
+  /* 导航内层：单行布局，品牌名居左、菜单居中、图标居右（三列网格保证菜单严格居中） */
+  .nav-inner{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    padding:0 32px;
+    min-height:100px;   /* 进一步提高导航栏高度，增强舒展度与呼吸感，接近 Caroline Castigliano 比例 */
+  }
+  /* 品牌名：移至导航栏左侧（原布局位置），保留 Noto Serif SC 衬线大字与深灰 #1A1A1A；不换行以免挤压菜单 */
+  .nav-brand{font-family:"Noto Serif SC",serif;font-size:32px;font-weight:700;letter-spacing:.14em;color:#1A1A1A;cursor:pointer;white-space:nowrap;justify-self:start}
+  /* 菜单：网格中列，内部链接居中；相对定位以承载下拉面板锚点 */
+  .nav-menu{position:relative;display:flex;align-items:center;justify-content:center;justify-self:center}
+  .nav-links{display:flex;gap:42px;list-style:none;justify-content:center;margin:0;padding:0}
+  .nav-links a{color:var(--ink);font-size:15px;position:relative;padding:6px 0;cursor:pointer;transition:color .2s}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold)}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .25s}
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+  /* 图标工具栏：置于导航栏右侧网格列（与品牌名/菜单同行），取消绝对定位；深灰图标、悬停变金 */
+  .nav-icons{position:static;transform:none;display:flex;align-items:center;gap:16px;justify-self:end}
+  /* 每个图标按钮：无背景无边框，深灰 #1A1A1A；悬停变金色 #C9A96E；SVG 继承 currentColor 以便统一变色 */
+  .nav-icons button{background:none;border:none;padding:0;margin:0;cursor:pointer;color:#1A1A1A;display:flex;transition:color .2s}
+  .nav-icons button:hover{color:#C9A96E}
+  /* 内联 SVG 线性图标：20×20，描边随 currentColor 变化（fill:none + stroke:currentColor） */
+  .nav-icons svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  /* 轻量提示气泡：占位图标（搜索/收藏/用户）点击时弹出“功能开发中” */
+  .nav-toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(16px);background:#1A1A1A;color:#fff;padding:11px 22px;font-size:14px;letter-spacing:.04em;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200}
+  .nav-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .btn-book{
+    background:var(--ink);color:var(--bg);border:1px solid var(--ink);padding:11px 24px;font-size:14px;
+    letter-spacing:.06em;cursor:pointer;transition:.25s;font-family:inherit;
+  }
+  .btn-book:hover{background:transparent;color:var(--ink);border-color:var(--gold)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:8px}
+  .hamburger span{width:24px;height:2px;background:var(--ink);display:block;transition:.25s}
+  .mobile-menu{display:none;flex-direction:column;background:#FFFFFF;border-bottom:1px solid var(--line);padding:8px 24px 16px}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+  .mobile-menu a:last-child{border-bottom:none}
+
+  /* ---------- 导航下拉面板（仿 Caroline Castigliano：悬停展开的内容弹窗） ---------- */
+  /* 菜单项容器：相对定位，作为下拉面板的定位锚点 */
+  .nav-item{position:relative}
+  /* 下拉面板：默认隐藏（透明+下移+不可点）；纯白背景、浅灰顶边、阴影、底部圆角；过渡实现平滑展开/收起 */
+  /* 下拉面板：相对菜单项左对齐（left:0）、紧贴菜单底部（top:100%）无间隙；纯白背景 + 浅灰顶边 + 大阴影 + 底部圆角 */
+  /* 下拉面板：相对菜单项左对齐、紧贴底部无间隙；窄版（200–280px）、纯白、浅灰顶边、轻阴影、底部圆角 */
+  .nav-dropdown{
+    position:absolute;top:100%;left:0;     /* 左对齐菜单项、紧贴其底部，无间隙 */
+    min-width:180px;max-width:220px;       /* 窄版：宽度由内容决定，比 280px 更窄，更贴近参考站精致感 */
+    background:#FFFFFF;
+    border-top:1px solid #E8E3D8;          /* 与导航栏底部分隔线同色，从导航“生长”出来 */
+    box-shadow:0 8px 24px rgba(26,26,26,.08);   /* 更轻、更精致的阴影 */
+    border-radius:0 0 8px 8px;             /* 顶部无圆角、底部 8px，与导航无缝衔接 */
+    padding:16px 20px;                     /* 上下 16px、左右 20px */
+    opacity:0;visibility:hidden;
+    transform:translateY(-4px);            /* 初始上移 4px，展开时“落”到原位 */
+    will-change:opacity,transform;        /* 开启硬件加速，保证动画顺滑 */
+    z-index:60;
+    transition:opacity .2s ease,transform .25s ease,visibility .2s ease;
+  }
+  /* 展开态：由 JS 悬停加 .open；整体淡入并落到原位 */
+  .nav-dropdown.open{opacity:1;visibility:visible;transform:translateY(0)}
+  /* 下拉列：单列为主；窄版下每列全宽，多个分类组（如 按场景/按系列）之间留间距 */
+  .nav-drop-col{width:100%}
+  .nav-drop-col + .nav-drop-col{margin-top:14px}
+  /* 分类小标题：12px、字重 400（不加粗）、浅灰 #999，底部 1px 浅灰分割线 */
+  .nav-drop-cat{
+    font-size:12px;font-weight:400;color:#999999;letter-spacing:.06em;
+    text-transform:uppercase;padding-bottom:8px;margin-bottom:10px;
+    border-bottom:1px solid #E8E3D8;
+  }
+  /* 下拉链接：深灰 #1A1A1A、15px、行高 1.8、每项 6px 间距，悬停仅变金色（无下划线） */
+  .nav-dropdown a{
+    display:block;color:#1A1A1A;font-size:15px;line-height:1.8;
+    padding:0;margin-bottom:6px;cursor:pointer;
+    text-decoration:none;position:static;background:none;
+    transition:color .2s ease;
+  }
+  .nav-dropdown a:last-child{margin-bottom:0}
+  .nav-dropdown a::after{display:none}     /* 去除导航通用下划线动画，悬停不出现下划线 */
+  .nav-dropdown a:hover{color:#C9A96E}      /* 悬停仅变金色，无下划线 */
+  /* 逐字出现动画：分类标题与子链接默认透明，展开时逐个淡入上移（animation-delay 由 JS 内联递增设置） */
+  @keyframes navDropIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+  .nav-drop-cat,.nav-drop-item{opacity:0}
+  .nav-dropdown.open .nav-drop-cat,.nav-dropdown.open .nav-drop-item{animation:navDropIn .2s ease forwards}
+  /* 空数据占位项：弱化显示 */
+  .nav-drop-empty{color:#999999;font-size:14px;line-height:1.8}
+
+  /* ---------- PAGES ---------- */
+  .page{display:none;padding-top:74px;min-height:70vh}
+  #page-home{padding-top:0}
+  .page.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ---------- HERO ---------- */
+  /* Hero 容器：相对定位、溢出隐藏；背景色 #FFFFFF 作为轮播图加载完成前的兜底底色 */
+  .hero{height:100vh;min-height:600px;display:flex;align-items:center;justify-content:center;text-align:center;
+    background-color:var(--bg);
+    position:relative;overflow:hidden}
+
+  /* 轮播图容器：绝对铺满 Hero，置于文字下方（z-index:1）；背景色兜底在未加载图片时显示白色 */
+  .hero-carousel{position:absolute;inset:0;z-index:1;background-color:var(--bg)}
+  /* 单张轮播图：cover 铺满容器；默认透明，.active 时 opacity→1 实现淡入，离开则淡出 */
+  .hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:0;transition:opacity 1.1s ease}
+  .hero-slide.active{opacity:1}
+  /* 渐变遮罩：叠加在轮播图之上、文字之下，保证标题/正文在任意图片上都清晰可读（沿用原 Hero 白双层渐变） */
+  .hero-overlay{position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.18), rgba(255,255,255,.26)),
+      linear-gradient(rgba(255,255,255,.58), rgba(255,255,255,.84));}
+
+  /* 圆点指示器：固定在 Hero 底部居中，z-index:3 位于文字之上；标识当前第几张 */
+  .hero-dots{position:absolute;left:0;right:0;bottom:34px;z-index:3;display:flex;gap:10px;justify-content:center;align-items:center}
+  .hero-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:1px solid rgba(26,26,26,.55);background:transparent;cursor:pointer;transition:.3s}
+  .hero-dots button:hover{border-color:var(--ink)}
+  .hero-dots button.active{background:var(--ink);border-color:var(--ink);transform:scale(1.18)}
+
+  .hero-inner{position:relative;z-index:2;padding:0 24px;max-width:760px}
+  .hero h1{font-size:clamp(38px,7vw,68px);line-height:1.1;margin:14px 0;font-weight:300}
+  .hero p.lede{font-size:clamp(15px,2.4vw,19px);color:var(--ink);max-width:560px;margin:0 auto 28px;font-weight:400}
+  .hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .btn-ghost{background:transparent;border:1px solid var(--ink);color:var(--ink);padding:11px 26px;font-size:14px;letter-spacing:.06em;cursor:pointer;transition:.25s;font-family:inherit}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ---------- 内页 HERO 大图（品牌故事 / 定制旅程 等核心页面视觉开场，风格与首页 Hero 统一） ---------- */
+  /* 容器：铺满页面宽度、约 54vh 高；背景色 #FFFFFF 作为图片加载前兜底；cover 铺满、居中裁切 */
+  .page-hero{
+    position:relative;
+    width:100%;
+    height:54vh;
+    min-height:380px;
+    background-color:#FFFFFF;            /* 图片加载前显示白色兜底，避免空白闪烁 */
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    overflow:hidden;
+  }
+  /* 半透明白色遮罩：图片较暗时保证叠加标题清晰可读（与首页 Hero 遮罩同调，偏亮以托住深色文字） */
+  .page-hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(rgba(255,255,255,.42), rgba(255,255,255,.58));
+  }
+  /* 内页 Hero 文字层：居上于遮罩之上 */
+  .page-hero-inner{position:relative;z-index:2;padding:0 24px;max-width:760px}
+  /* 标题：Noto Serif SC 衬线大字、深灰 #1A1A1A，与首页 Hero 标题气质一致 */
+  .page-hero h1{font-family:"Noto Serif SC",serif;font-size:clamp(34px,5.5vw,56px);line-height:1.15;margin:14px 0 0;font-weight:700;color:#1A1A1A;letter-spacing:.08em}
+  .page-hero .eyebrow{margin-bottom:6px}
+  .page-hero .gold-rule.center{margin:18px auto}
+  /* 内页 Hero 副标题：叠加于遮罩之上、深灰可读、居中限宽（与标题同调） */
+  .page-hero .hero-sub{color:#3a3a3a;font-size:17px;line-height:1.7;margin:18px auto 0;max-width:560px}
+  /* 品牌故事 / 定制旅程 / 礼服作品 / 联系我们 页面：取消页面顶部内边距，使 Hero 大图自顶部铺开（与首页 Hero 一致，导航栏为不透明覆盖于其上） */
+  #page-story, #page-journey, #page-works, #page-contact{padding-top:0}
+
+  /* SECTIONS */
+  section.block{padding:84px 0}
+  /* 首页四大核心模块（精选作品 / 匠心工艺 / 定制旅程 / 关注我们）：
+     「精选作品」保持 .container 居中三列卡片网格；
+     其余三个模块用 .home-fluid 拉宽至接近全屏（max-width:100%，左右内边距 24px），形成图→文→图节奏；
+     模块之间用 1px 浅灰细线(#E8E3D8)分隔 */
+  section.home-core{padding:60px 0}
+  /* 左右图文交替的三个模块（匠心工艺 / 定制旅程 / 关注我们）：上下内边距各 7px，使相邻模块间距 ≈7+1(细线)+7=15px 紧凑排布 */
+  section.home-core.home-wide{padding:7px 0}
+  section.home-core + section.home-core{border-top:1px solid #E8E3D8}
+  @media (max-width:768px){ section.home-core{padding:40px 0} section.home-core.home-wide{padding:14px 0} }
+  .section-head{text-align:center;margin-bottom:48px}
+  .section-head h2{font-size:clamp(28px,4.5vw,42px);margin-top:10px}
+  .section-head p{color:var(--muted);max-width:620px;margin:14px auto 0}
+
+  /* CARDS */
+  .grid{display:grid;gap:28px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);transition:transform .25s,box-shadow .25s;cursor:pointer}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(26,26,26,.08)}
+  .ph{aspect-ratio:3/4;display:flex;align-items:flex-end;padding:16px;color:#fff;position:relative;overflow:hidden}
+  .ph span.tag{position:relative;z-index:2;font-size:12px;letter-spacing:.1em;background:rgba(26,26,26,.45);padding:4px 10px;backdrop-filter:blur(2px)}
+  .ph::before{content:"";position:absolute;inset:0;background:inherit;filter:saturate(.8)}
+  .ph.wedding{background:linear-gradient(150deg,#caa6b8,#8d6b7e)}
+  .ph.redcarpet{background:linear-gradient(150deg,#b8893f,#6e4a1f)}
+  .ph.banquet{background:linear-gradient(150deg,#5b6b63,#2f3a35)}
+  .ph.ceremony{background:linear-gradient(150deg,#7a7d9a,#3c3e57)}
+  .ph.brand{background:linear-gradient(150deg,#c9a96e,#8a6f3e)}
+  .ph.story{background:linear-gradient(150deg,#9a8f7d,#5d5240)}
+  .ph-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#FFFFFF;z-index:1}
+  .card-body{padding:20px 22px 24px}
+  .card-body h3{font-size:21px;margin-bottom:6px}
+  .card-body .meta{color:var(--muted);font-size:13px;letter-spacing:.06em;margin-bottom:10px}
+  .card-body p{color:var(--muted);font-size:14px}
+
+  .craft-grid .card{cursor:default}
+  .craft-grid .card .icon{width:46px;height:46px;color:var(--gold);margin-bottom:14px}
+
+  /* WORKS TABS */
+  .tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:40px}
+  .tab{padding:10px 26px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:15px;letter-spacing:.05em;transition:.25s;font-family:inherit}
+  .tab:hover{border-color:var(--gold)}
+  .tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+  /* 百度风格分页控件（作品页底部） */
+  .works-pager{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin-top:48px}
+  .works-pager .pg{min-width:38px;height:38px;padding:0 14px;border:1px solid var(--line);background:#FFFFFF;color:var(--muted);border-radius:8px;cursor:pointer;font-family:inherit;font-size:14px;line-height:1;transition:color .2s,border-color .2s,background .2s}
+  .works-pager .pg-num:hover:not(.active):not(:disabled){color:var(--ink)}          /* 页码数字：悬停变深色 */
+  .works-pager .pg-nav:hover:not(:disabled){color:var(--gold)}                      /* 上一页/下一页：悬停变金色 */
+  .works-pager .pg.active{background:var(--gold);color:#FFFFFF;border-color:var(--gold);cursor:default}  /* 当前页：金色底白字 */
+  .works-pager .pg:disabled{color:#c9c2b6;background:#FAFAFA;cursor:not-allowed;border-color:var(--line)}  /* 禁用态：灰字不可点 */
+  .works-pager .pg-ellipsis{min-width:auto;padding:0 4px;border:none;background:none;color:var(--muted);cursor:default}
+
+  /* JOURNEY */
+  .journey{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+  .step{padding:0 22px;text-align:center;position:relative}
+  .step .num{width:54px;height:54px;border:1px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;color:var(--ink);font-family:"Noto Serif SC",serif;font-size:22px}
+  .step:not(:last-child)::after{content:"";position:absolute;top:27px;right:-50%;width:100%;height:1px;background:var(--line)}
+  .step h3{font-size:20px;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:14px}
+  .step .period{display:inline-block;margin-top:10px;color:var(--muted);font-size:12px;letter-spacing:.08em}
+
+  /* 首页四大核心模块：匠心工艺 / 定制旅程 / 关注我们 用 .home-fluid 拉宽至接近全屏；
+     三者形成 左图右文 → 左文右图 → 左图右文 的图文交替节奏 */
+  .home-fluid{max-width:100%;margin:0 auto;padding:0 24px}   /* 全宽容器，左右仅留 24px 呼吸边距 */
+  .home-split{display:grid;grid-template-columns:1fr 1fr;gap:95px;align-items:stretch}   /* 图文各占 50%，中间留 95px 呼吸间距（参考 Caroline Castigliano） */
+  .home-split > *{display:flex;flex-direction:column;justify-content:center}
+  .home-media{height:560px;border-radius:12px;overflow:hidden;background:#FFFFFF center/cover no-repeat;box-shadow:0 18px 48px rgba(26,26,26,.08)}
+  /* 文字区域：内容左对齐、按钮左对齐（参考 Caroline Castigliano）；
+     具体只占半栏中靠近图片的那一半，由下方 .img-left / .img-right 控制 */
+  .home-text{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:0}
+  /* 文字只占自身 50% 半栏中靠近图片的那一半（整页约 25%），另一侧留白：
+     图在左(文在右)→文字推到右侧半栏的内侧(贴图)；图在右(文在左)→文字推到左侧半栏的内侧(贴图) */
+  .home-split.img-left .home-text{padding-right:50%}
+  .home-split.img-right .home-text{padding-left:50%}
+  .home-text .eyebrow{margin-bottom:12px;letter-spacing:.2em}
+  .home-text h2{font-family:"Noto Serif SC",serif;font-size:clamp(28px,4vw,32px);line-height:1.2;margin:0 0 14px;color:var(--ink)}
+  .home-text .gold-rule{margin:0 0 18px}
+  .home-text .lead{color:var(--muted);font-size:16px;line-height:1.85;margin:0 0 26px;max-width:520px}
+
+  /* 金色描边按钮：用于精选作品/定制旅程 CTA */
+  .btn-outline-gold{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:11px 26px;font-size:14px;letter-spacing:.06em;cursor:pointer;transition:.25s;font-family:inherit}
+  .btn-outline-gold:hover{background:var(--gold);color:#FFFFFF}
+
+  /* 匠心工艺：三个特点用 · 分隔，悬停变金色 */
+  .craft-features-inline{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 4px;color:var(--muted);font-size:14px;margin-bottom:26px}
+  .craft-features-inline span{transition:color .2s;cursor:default}
+  .craft-features-inline span:hover{color:var(--gold)}
+  .craft-features-inline .sep{color:var(--line);pointer-events:none}
+
+  /* 定制旅程：四步流程用箭头连接 */
+  .journey-flow{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px 16px;align-items:center;color:var(--ink);font-size:15px;margin-bottom:26px}
+  .journey-flow .arrow{color:var(--gold);font-size:18px}
+
+  .socials{display:flex;justify-content:flex-start;gap:14px;margin-top:22px}
+
+  /* 移动端：左右交替布局改为上下堆叠，图片始终在上；文字恢复居中 */
+  @media (max-width:768px){
+    .home-fluid{padding:0 20px}   /* 移动端全宽模块左右边距略收 */
+    .home-split{grid-template-columns:1fr;gap:28px}
+    .home-media{height:200px;order:-1}   /* 移动端图片在上，高度 200px */
+    .home-text{padding:0;text-align:center;align-items:center}
+    .home-split.img-left .home-text,.home-split.img-right .home-text{padding:0}   /* 移动端上下堆叠，取消桌面端的半栏偏移 */
+    .home-text .lead{max-width:none}
+    .craft-features-inline,.journey-flow,.socials{justify-content:center}
+  }
+
+  /* CONTACT */
+  /* 联系页：删除右侧预约表单后仅保留左侧联系信息，改为单列并居中显示（原为 1fr 1fr 两列布局） */
+  .contact-wrap{display:grid;grid-template-columns:1fr;gap:32px;max-width:680px;margin:0 auto}
+  .contact-info{max-width:560px;margin:0 auto;padding-left:96px}  /* 联系页联系信息整体水平居中，行内左端对齐，整体向右微移与上方标题对齐 */
+  .contact-info .row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start;justify-content:flex-start;text-align:left}
+  .contact-info .row svg{width:22px;height:22px;color:var(--gold);flex:none;margin-top:3px}
+  .contact-info .row .k{font-size:13px;color:var(--muted);letter-spacing:.06em}
+  .contact-info .row .v{font-size:16px}
+  .socials{display:flex;justify-content:center;gap:14px;margin-top:22px}
+  .socials a{width:42px;height:42px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink);transition:.25s}
+  .socials a:hover{border-color:var(--gold);color:var(--gold)}
+  .socials svg{width:20px;height:20px}
+
+  /* 工坊环境：位于「联系我们」之前，以描述性段落替代标题，段落下方为三张工坊图（三列网格） */
+  #sec-env{background:#FFFFFF;padding-bottom:24px}
+  .workshop-intro{max-width:760px;margin:0 auto 52px;text-align:center}
+  .workshop-intro p{font-family:"PingFang SC","Microsoft YaHei",-apple-system,system-ui,sans-serif;font-size:16px;line-height:1.75;color:var(--muted);font-weight:300;max-width:620px;margin:0 auto}
+  .workshop-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto}
+  .workshop-gallery .workshop-photo{border-radius:12px;overflow:hidden;box-shadow:0 18px 48px rgba(26,26,26,.08);background:#FFFFFF}
+  .workshop-gallery .workshop-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
+  @media (max-width:768px){
+    .workshop-intro{margin-bottom:34px}
+    .workshop-intro p{font-size:16px;line-height:1.75}
+    .workshop-gallery{grid-template-columns:1fr;gap:16px;max-width:520px}
+    .workshop-gallery .workshop-photo{border-radius:8px}
+  }
+
+  /* FORM */
+  .form-card{background:var(--card);border:1px solid var(--line);padding:32px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:13px;letter-spacing:.05em;margin-bottom:7px;color:var(--ink)}
+  .field label .req{color:var(--gold)}
+  .field input,.field select,.field textarea{
+    width:100%;padding:11px 13px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:15px;color:var(--ink);transition:border-color .2s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
+  .field textarea{resize:vertical;min-height:88px}
+  .radio-row{display:flex;gap:18px;flex-wrap:wrap}
+  .radio-row label{display:flex;align-items:center;gap:7px;font-size:15px;cursor:pointer}
+  .radio-row input{width:auto}
+  .file-hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .form-error{color:#9b3a2f;font-size:13px;margin-top:6px;min-height:0}
+  .btn-submit{width:100%;background:var(--ink);color:var(--bg);border:1px solid var(--ink);padding:14px;font-size:15px;letter-spacing:.08em;cursor:pointer;transition:.25s;font-family:inherit;margin-top:6px}
+  .btn-submit:hover{background:transparent;color:var(--ink);border-color:var(--gold)}
+  .form-success{display:none;text-align:center;padding:30px 10px}
+  .form-success.show{display:block;animation:fade .35s ease}
+  .form-success .ok{width:60px;height:60px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:30px}
+  .form-success h3{font-size:24px;margin-bottom:8px}
+  .form-success p{color:var(--muted)}
+
+  /* MODAL */
+  .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;
+    background:rgba(26,26,26,.5);backdrop-filter:blur(3px)}
+  .modal.open{display:flex;animation:fade .3s ease}
+  .modal-box{background:var(--bg);border:1px solid var(--line);max-width:640px;width:100%;max-height:90vh;overflow:auto;position:relative}
+  .modal-close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:26px;line-height:1;color:var(--ink);cursor:pointer;z-index:3}
+  .modal-close:hover{color:var(--gold)}
+  .modal-head{padding:26px 32px 0}
+  .modal-head h3{font-size:26px}
+  .modal-body{padding:18px 32px 32px}
+  /* 作品详情：独立整页视图（非弹窗）；两列布局占满容器并居中 */
+  .work-back{display:inline-block;background:none;border:none;cursor:pointer;font-size:14px;letter-spacing:.04em;color:var(--muted);padding:0;margin-bottom:28px;transition:color .2s}
+  .work-back:hover{color:var(--gold)}
+  /* 整体两列：左侧主图+缩略图，右侧信息（含场景/名称/基本信息/工艺标签/详细描述/预约按钮） */
+  .work-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.92fr);gap:48px;width:100%;max-width:1080px;margin:0 auto}
+  .work-main{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .work-hero{position:relative;border-radius:12px;overflow:hidden;background:#F5F0E8}
+  .work-hero img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+  .work-hero.ph{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;letter-spacing:.08em}  /* 无图占位：场景色 + 暂无图片 */
+  .work-thumbs{display:flex;gap:12px;flex-wrap:wrap}
+  .work-thumbs .thumb{width:84px;height:84px;border-radius:8px;overflow:hidden;border:2px solid #E8E3D8;cursor:pointer;padding:0;background:#F5F0E8;flex:none;transition:border-color .2s}
+  .work-thumbs .thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .work-thumbs .thumb.active{border-color:#C9A96E}   /* 选中态：边框变金色 */
+  .work-info{display:flex;flex-direction:column;min-width:0}
+  .work-info .eyebrow{margin-bottom:10px}
+  .work-title{font-family:"Noto Serif SC",serif;font-size:34px;line-height:1.2;margin:0 0 14px;color:var(--ink)}
+  .work-meta{display:flex;flex-wrap:wrap;gap:14px 28px;margin-bottom:22px;color:var(--muted);font-size:14px}
+  .work-tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}   /* 工艺标签：圆角胶囊，边框悬停变金色 */
+  .work-tags span{border:1px solid #E8E3D8;border-radius:999px;padding:6px 16px;font-size:13px;color:var(--ink);transition:border-color .2s,color .2s}
+  .work-tags span:hover{border-color:var(--gold);color:var(--gold)}
+  /* 详细描述移入右侧信息区（不再跨整行）；字体/颜色/行高按需求 */
+  .work-desc{color:#4A4A4A;font-size:16px;line-height:1.8;margin:0 0 24px}
+  @media(max-width:860px){   /* 中窄屏：两列堆叠为单列 */
+    .work-detail{grid-template-columns:1fr;gap:28px}
+    .work-title{font-size:26px}
+  }
+
+  /* FOOTER */
+  /* 页脚：纯白背景；顶部 1px 浅灰分隔线与上方内容区形成清晰边界 */
+  /* 取消 footer 顶部 40px 外边距：原 margin 区域会透出 body 背景色 #FFFFFF，在社交媒体墙(#FFFFFF)与白页脚之间多出一道多余色条，故设为 0 让两者直接相接（仅留 1px 浅灰线作边界） */
+  footer{background:#FFFFFF;border-top:1px solid #E8E3D8;padding:54px 0 30px;margin-top:0}
+  .foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+  .foot-brand{font-family:"Noto Serif SC",serif;font-size:20px;letter-spacing:.08em}
+  .foot-brand p{font-size:13px;color:var(--muted);margin-top:10px;max-width:260px;font-family:inherit;letter-spacing:0}
+  .foot-links{display:flex;gap:26px;flex-wrap:wrap}
+  .foot-links a{font-size:14px;color:var(--ink);cursor:pointer;transition:color .2s}
+  .foot-links a:hover{color:var(--gold)}
+  .foot-socials{display:flex;gap:12px}
+  .foot-socials a{width:38px;height:38px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink);transition:.25s}
+  .foot-socials a:hover{border-color:var(--gold);color:var(--gold)}
+  .foot-socials svg{width:18px;height:18px}
+  .copyright{text-align:center;color:var(--muted);font-size:12px;margin-top:34px;letter-spacing:.04em}
+
+  /* RESPONSIVE */
+  @media(max-width:1024px){
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .journey{grid-template-columns:repeat(2,1fr);gap:36px 0}
+    .step:nth-child(2)::after{display:none}
+  }
+  @media(max-width:768px){
+    /* 移动端：导航菜单改为顶部堆叠，下拉改为全宽折叠面板（不依赖悬停） */
+    .nav-links{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:6px 0}
+    .nav-item{position:static;width:100%}
+    .btn-book{display:none}
+    .btn-book-gold{display:none}
+    .nav-icons{display:none}   /* 移动端隐藏图标工具栏，预约入口改用汉堡菜单内的“预约咨询” */
+    /* 移动端：导航内层改为单列堆叠，品牌名与菜单居中，恢复原有移动端外观 */
+    .nav-inner{grid-template-columns:1fr;justify-items:center;gap:8px;padding:14px 20px;min-height:0}
+    .nav-brand{justify-self:center}
+    /* 移动端：内页 Hero 适当降低高度，避免占屏过高 */
+    .page-hero{height:44vh;min-height:300px}
+    .hamburger{display:none}   /* 移动端改用顶部堆叠菜单，隐藏汉堡按钮 */
+    /* 下拉面板：移动端为全宽静态折叠面板，始终可见，取消逐字动画与位移动画 */
+    .nav-dropdown{
+      position:static;width:100%;max-width:none;min-width:0;
+      display:block;opacity:1;visibility:visible;transform:none;
+      box-shadow:none;border:none;border-top:1px solid #E8E3D8;
+      padding:8px 0 14px;border-radius:0;
+    }
+    .nav-dropdown.open{transform:none}
+    .nav-dropdown .nav-drop-cat,.nav-dropdown .nav-drop-item{opacity:1!important;animation:none!important}
+    .grid-3,.grid-2,.contact-wrap{grid-template-columns:1fr}
+    .journey{grid-template-columns:1fr}
+    .step::after{display:none!important}
+    section.block{padding:56px 0}
+    .form-card{padding:22px}
+    .modal-body{padding:16px 20px 24px}
+    .modal-head{padding:22px 20px 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV（仿 Caroline Castigliano：品牌名居左、菜单居中、图标居右、纯色背景 + 金线分隔） ===== -->
+<header class="nav">
+  <!-- 导航内层：单行布局，品牌名居左、菜单居中、图标居右 -->
+  <div class="nav-inner">
+    <!-- 品牌名：移至导航栏左侧（原布局位置），Noto Serif SC 大字 -->
+    <div class="nav-brand" data-page="home">云栖高定</div>
+    <!-- 菜单：链接居中排列，移动端汉堡按钮居中显示 -->
+    <div class="nav-menu">
+      <ul class="nav-links">
+        <!-- 每个菜单项包裹为 .nav-item（相对定位，承载下拉面板）；下拉内容由 JS 按 data-dropdown 调用对应 API 动态填充 -->
+        <li class="nav-item"><a data-page="home" class="active">首页</a><div class="nav-dropdown" data-dropdown="home"></div></li>   <!-- 首页：悬停展开下拉，列出首页各区块，点击滚动到对应位置 -->
+        <li class="nav-item"><a data-page="story">关于品牌</a><div class="nav-dropdown" data-dropdown="story"></div></li>
+        <li class="nav-item"><a data-page="works">礼服作品</a><div class="nav-dropdown" data-dropdown="works"></div></li>
+        <li class="nav-item"><a data-page="journey">定制</a><div class="nav-dropdown" data-dropdown="journey"></div></li>
+        <li class="nav-item"><a data-page="contact">联系我们</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- 右上角图标工具栏：仿 Caroline Castigliano 简洁线性图标风格；搜索/收藏/用户为占位（点击提示“功能开发中”），预约图标复用 data-book 弹出预约弹窗 -->
+    <div class="nav-icons">
+      <button type="button" data-placeholder aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></button>
+      <button type="button" data-placeholder aria-label="收藏"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      <button type="button" data-placeholder aria-label="个人中心"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6.5 8-6.5s8 2.5 8 6.5"/></svg></button>
+      <button type="button" data-book aria-label="预约咨询"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 7l9 6 9-6"/></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a data-page="home">首页</a>
+    <a data-page="story">关于品牌</a>
+    <a data-page="works">礼服作品</a>
+    <a data-page="journey">定制</a>
+    <a data-page="contact">联系我们</a>
+    <a data-book style="color:var(--gold)">预约咨询</a>
+  </nav>
+</header>
+
+<!-- ===== PAGES ===== -->
+<main>
+  <!-- 首页 -->
+  <section class="page active" id="page-home">
+    <div class="hero" id="sec-hero">
+      <!-- Hero 轮播图：直接读取 api/static/uploads/ 下已有礼服图片；此处按文件体积优先挑选 4 张高清作品图（无 work 前缀则取体积较大者） -->
+      <div class="hero-carousel" id="heroCarousel">
+        <div class="hero-slide" style="background-image:url('/static/uploads/m_65669c5fb9454323b916892d00622a50.jpg')"></div>
+        <div class="hero-slide" style="background-image:url('/static/uploads/m_b90f732186ca4e2b8d08081f600efac6.jpg')"></div>
+        <div class="hero-slide" style="background-image:url('/static/uploads/m_58a989492bc94485a57a7a4f9f17bdfc.jpg')"></div>
+        <div class="hero-slide" style="background-image:url('/static/uploads/m_8b912c2239ac4aa7b214f1d3dc782427.jpg')"></div>
+        <!-- 渐变遮罩：保证品牌主张文字在任意轮播图上都清晰可读 -->
+        <div class="hero-overlay"></div>
+      </div>
+      <!-- 圆点指示器容器：由下方 JS 按图片数量动态生成，标识当前第几张 -->
+      <div class="hero-dots" id="heroDots"></div>
+
+      <!-- Hero 文字内容（品牌主张 + 按钮）保留，置于轮播图上方（z-index:2） -->
+      <div class="hero-inner">
+        <div class="eyebrow">Couture Atelier · 东方高定</div>
+        <h1 id="heroTitle">一人一版<br/>织就东方气韵</h1>
+        <p class="lede" id="heroLede">传承我国匠心的女装高定礼服工坊</p>
+        <div class="hero-cta">
+          <button class="btn-book" data-book>预约咨询</button>
+          <button class="btn-ghost" data-page="works">探索作品</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="block home-core" id="sec-works">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">COLLECTIONS</div>
+          <h2>精选作品</h2>
+          <p class="lead">每一件皆为一人一版的孤品，以下为各场景中的代表之作。</p>
+        </div>
+        <div class="grid grid-3" id="homeWorks"></div>
+        <div style="text-align:center;margin-top:36px">
+          <button class="btn-outline-gold" data-page="works">查看全部作品</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="block home-core home-wide" style="background:#FFFFFF">
+      <div class="home-fluid">
+        <div class="home-split img-left">
+          <div class="home-media" style="background-image:url('/static/uploads/m_65669c5fb9454323b916892d00622a50.jpg')"></div>
+          <div class="home-text">
+            <div class="eyebrow">THE CRAFT</div>
+            <h2 id="craftTitle">匠心工艺</h2>
+            <div class="gold-rule"></div>
+            <p class="lead" id="craftIntro">以手工刺绣与珠绣、全球甄选奢品面料，为婚礼、红毯、晚宴与典礼，定制独属于你的礼服。</p>
+            <div class="craft-features-inline">
+              <span>一人一版</span><span class="sep">·</span><span>手工刺绣与珠绣</span><span class="sep">·</span><span>全球甄选面料</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block home-core home-wide" id="sec-journey">
+      <div class="home-fluid">
+        <div class="home-split img-right">
+          <div class="home-text">
+            <div class="eyebrow">THE JOURNEY</div>
+            <h2>从咨询到交付的定制旅程</h2>
+            <div class="gold-rule"></div>
+            <p class="lead">四步之间，是与你共度的匠心时光。每一次相见，都为更接近那个独属于你的自己。</p>
+            <div class="journey-flow">
+              <span>咨询</span><span class="arrow">→</span><span>量体</span><span class="arrow">→</span><span>试穿</span><span class="arrow">→</span><span>交付</span>
+            </div>
+            <button class="btn-outline-gold" data-page="journey">了解定制旅程</button>
+          </div>
+          <div class="home-media" style="background-image:url('/static/uploads/m_b90f732186ca4e2b8d08081f600efac6.jpg')"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block home-core home-wide" style="background:#FFFFFF">
+      <div class="home-fluid">
+        <div class="home-split img-left">
+          <div class="home-media" style="background-image:url('/static/uploads/m_58a989492bc94485a57a7a4f9f17bdfc.jpg')"></div>
+          <div class="home-text">
+            <div class="eyebrow">FOLLOW US</div>
+            <h2 id="socialTitle">社交媒体墙</h2>
+            <div class="gold-rule"></div>
+            <p class="lead" id="socialContent">在小红书/微信关注云栖高定，看见工坊日常、工艺细节与高定时刻。</p>
+            <div class="socials">
+              <a href="#" aria-label="微信" title="微信"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 4C5.1 4 2 6.6 2 9.8c0 1.8 1 3.4 2.6 4.5L4 16l2.6-1.3c.8.2 1.6.3 2.4.3h.5a5 5 0 0 1-.2-1.4c0-3 2.9-5.4 6.5-5.4h.5C15.4 6 12.5 4 9 4z"/><path d="M22 14.5c0-2.4-2.4-4.4-5.4-4.4s-5.4 2-5.4 4.4 2.4 4.4 5.4 4.4c.7 0 1.4-.1 2-.3l1.9 1-.5-1.6c1.4-.9 2.4-2.2 2.4-3.5z"/></svg></a>
+              <a href="#" aria-label="小红书" title="小红书"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 0-3 3z"/><path d="M5 4v16"/></svg></a>
+              <a href="#" aria-label="微博" title="微博"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 16c-2.5 0-4.5-1.5-4.5-3.2 0-1.5 1.5-3 3.5-3.5.5-.1.8-.5.6-1-.2-.6-.8-.8-1.4-.6-2 .6-3.7 2.4-3.7 4.6 0 2.8 2.7 4.7 6 4.7 2.8 0 5-1.6 5.5-3.8.1-.5-.3-1-.8-1.1-.5-.1-1 .3-1.1.8-.3 1.3-1.6 2.1-3.1 2.1z"/><circle cx="17" cy="7" r="1.5"/></svg></a>
+              <a href="#" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="extraContent"></div>
+    </section>
+  </section>
+
+  <!-- 品牌故事 -->
+  <section class="page" id="page-story">
+    <!-- 内页 Hero 大图：品牌故事开场视觉；图片铺满宽度、约 54vh；标题叠加居中；#FFFFFF 兜底 + 半透明白色遮罩保证文字可读 -->
+    <section class="page-hero" style="background-image:url('/static/uploads/m_65669c5fb9454323b916892d00622a50.jpg')">
+      <div class="page-hero-inner">
+        <div class="eyebrow">Our Story</div>
+        <h1>品牌故事</h1>
+        <div class="gold-rule center"></div>
+      </div>
+    </section>
+    <section class="block" style="padding:56px 0 40px">
+      <div class="container" style="max-width:820px;text-align:center">
+        <!-- 品牌缘起长文：接入后台 content_block 的 intro 区块（PRD §5.2），data-section 锚点供下方 renderStoryContent 按后台内容动态覆盖 -->
+      <p style="color:var(--muted);font-size:17px" data-section="intro-content">云栖高定始于一间安静的工坊。我们相信，一件礼服不只是衣裳，而是身体、心境与东方气韵的合奏。以传承我国匠人之心，将手工刺绣、珠绣与立体剪裁，融入现代高定礼服的设计语言。</p>
+      </div>
+    </section>
+    <section class="block" style="padding:40px 0">
+      <div class="container">
+        <div class="grid grid-2" style="align-items:center;gap:56px">
+          <div class="ph brand" id="heritagePhoto" style="aspect-ratio:4/5"><span class="tag">工坊一隅</span></div>
+          <div>
+            <div class="eyebrow">Heritage</div>
+            <h2 style="font-size:34px;margin:10px 0" data-section="heritage-title">一人一版，全定制工艺</h2>
+            <p style="color:var(--muted)" data-section="heritage-content">从初次咨询起，我们为每一位客人独立制版。版师以毫米计量身形，匠人以千针万线刺绣珠绣，不妥协于任何一道工序。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="block" style="background:#FFFFFF;padding:40px 0">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Materials</div>
+          <h2 data-section="materials_global-title">全球甄选奢品面料</h2>
+          <div class="gold-rule center"></div>
+        </div>
+        <div class="grid grid-2" id="materialsGlobal">
+          <div class="card"><div class="card-body"><h3>真丝 · 缎与绡</h3><p>温润垂坠，承托身体最柔的弧度。</p></div></div>
+          <div class="card"><div class="card-body"><h3>蕾丝 · 法式 Corded</h3><p>立体勾边，于光影间藏匿细腻叙事。</p></div></div>
+          <div class="card"><div class="card-body"><h3>塔夫绸 · 结构感</h3><p>挺括塑形，撑起红毯与典礼的气场。</p></div></div>
+          <div class="card"><div class="card-body"><h3>欧根纱 · 轻盈层叠</h3><p>通透如雾，营造云水般的东方留白。</p></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="block" style="padding:40px 0 56px">
+      <div class="container" style="max-width:820px;text-align:center">
+        <div class="eyebrow">Eastern Aesthetics</div>
+        <h2 style="font-size:34px;margin:12px 0" data-section="aesthetics-title">东方审美 · 留白与气韵</h2>
+        <div class="gold-rule center"></div>
+        <p style="color:var(--muted);font-size:17px" data-section="aesthetics-content">我们以克制为美，以留白养心。少一分喧嚣，多一分气韵——这正是 云栖高定希望为你留住的，东方奢华之静气。</p>
+        <div style="margin-top:30px"><button class="btn-book" data-book>预约咨询</button></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- 礼服作品 -->
+  <section class="page" id="page-works">
+    <!-- 内页 Hero 大图：礼服作品开场视觉；图片铺满宽度、约 54vh；标题叠加居中；#FFFFFF 兜底 + 半透明白色遮罩保证文字可读 -->
+    <section class="page-hero" style="background-image:url('/static/uploads/m_d3bfef7397464793b3e700a317f9bbed.jpg')">
+      <div class="page-hero-inner">
+        <div class="eyebrow">Collections</div>
+        <h1>礼服作品</h1>
+        <div class="gold-rule center"></div>
+      </div>
+    </section>
+    <section class="block" style="padding-top:56px">
+      <div class="container">
+        <div class="section-head">
+          <p>专注女款高定礼服，按场景分类：婚礼 / 红毯 / 晚宴 / 典礼，不设男款。</p>
+        </div>
+        <div class="tabs" id="workTabs">
+          <button class="tab active" data-scene="婚礼">婚礼</button>
+          <button class="tab" data-scene="红毯">红毯</button>
+          <button class="tab" data-scene="晚宴">晚宴</button>
+          <button class="tab" data-scene="典礼">典礼</button>
+        </div>
+        <div class="grid grid-3" id="worksGrid">
+          <div style="text-align:center;padding:40px 0;color:var(--muted);grid-column:1/-1">⏳ 加载中...</div>
+        </div>
+        <!-- 百度风格分页控件：每页 6 件，按场景独立维护当前页；总数 ≤ 6 时不显示 -->
+        <div class="works-pager" id="worksPagination" style="display:none"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- 礼服作品 · 详情页（点击作品后进入的整页视图，非弹窗） -->
+  <section class="page" id="page-work-detail">
+    <section class="block" style="padding-top:56px;padding-bottom:80px">
+      <div class="container">
+        <button class="work-back" id="workBackBtn" type="button">&larr; 返回礼服作品</button>
+        <div id="workDetailMount"></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- 定制旅程 -->
+  <section class="page" id="page-journey">
+    <!-- 内页 Hero 大图：定制旅程开场视觉；图片铺满宽度、约 54vh；标题叠加居中；#FFFFFF 兜底 + 半透明白色遮罩保证文字可读 -->
+    <section class="page-hero" style="background-image:url('/static/uploads/m_b90f732186ca4e2b8d08081f600efac6.jpg')">
+      <div class="page-hero-inner">
+        <div class="eyebrow">Bespoke Journey</div>
+        <h1>定制旅程</h1>
+        <div class="gold-rule center"></div>
+      </div>
+    </section>
+    <section class="block" style="padding-top:56px">
+      <div class="container">
+        <div class="section-head">
+          <p>四步之间，是与你共度的匠心时光。每一次相见，都为更接近那个独属于你的自己。</p>
+        </div>
+        <div class="journey" style="margin-top:30px">
+          <div class="step" id="sec-step1">
+            <div class="num">壹</div>
+            <h3>咨询</h3>
+            <p>聆听你的场合、气质与想象，确立设计方向与第一手稿。</p>
+            <span class="period">第 1–2 周</span>
+          </div>
+          <div class="step" id="sec-step2">
+            <div class="num">贰</div>
+            <h3>量体</h3>
+            <p>资深版师多维度量体，独立制版，记录仅属于你的身形数据。</p>
+            <span class="period">第 2–3 周</span>
+          </div>
+          <div class="step" id="sec-step3">
+            <div class="num">叁</div>
+            <h3>试穿</h3>
+            <p>胚样试身，调整版型与刺绣细节，于镜前反复打磨至妥帖。</p>
+            <span class="period">第 4–8 周</span>
+          </div>
+          <div class="step" id="sec-step4">
+            <div class="num">肆</div>
+            <h3>交付</h3>
+            <p>成品交付与专属养护指南，一件孤品，自此与你同行。</p>
+            <span class="period">第 10–14 周</span>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:50px">
+          <button class="btn-book" data-book>预约咨询</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- 联系我们 -->
+  <section class="page" id="page-contact">
+    <!-- 内页 Hero 大图：联系我们开场视觉；图片铺满宽度、约 54vh；标题叠加居中；#F5F0E8 兜底 + 半透明白色遮罩保证文字可读（与品牌故事/定制旅程/礼服作品 Hero 风格一致） -->
+    <section class="page-hero" style="background-image:url('/static/uploads/m_65669c5fb9454323b916892d00622a50.jpg');background-color:#FFFFFF">
+      <div class="page-hero-inner">
+        <div class="eyebrow">VISIT US</div>
+        <h1>联系我们</h1>
+        <div class="gold-rule center"></div>
+      </div>
+    </section>
+    <!-- 工坊环境：以描述性段落替代标题，段落下方为三张工坊图；紧邻「联系我们」之前 -->
+    <section class="block" id="sec-env" style="padding-top:56px">
+      <div class="container">
+        <div class="workshop-intro">
+          <p>云栖高定工坊坐落于广州市黄浦区一处老洋房内，挑高落地窗与原木留白交织出温润私密的氛围，每一件礼服都在安静从容中雕琢成型。</p>
+        </div>
+        <div class="workshop-gallery">
+          <figure class="workshop-photo"><img src="/static/uploads/m_abdf98b0e64a409ca8cd67d2e0bc85b2.jpg" alt="云栖高定工坊外观"></figure>
+          <figure class="workshop-photo"><img src="/static/uploads/m_9c9a95cfcc07470eac24fa8034e0804d.jpg" alt="云栖高定工坊一隅"></figure>
+          <figure class="workshop-photo"><img src="/static/uploads/m_585776cb747648b3bc542f4e3b35755c.jpg" alt="云栖高定工坊内景"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系我们：单列居中，位于工坊环境之后（已移除「常见问题」，仅保留联系信息与副标题） -->
+    <section class="block" id="sec-contact" style="padding-top:24px;background:#FFFFFF">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Visit Us</div>
+          <h2>联系我们</h2>
+          <div class="gold-rule center"></div>
+          <p>欢迎预约到访工坊，与我们聊聊你的礼服。</p>
+        </div>
+        <div class="contact-info">
+          <div class="row" id="sec-address">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <div><div class="k">工坊地址</div><div class="v">广州市黄浦区·示例路 88 号 · 云栖高定（示例占位）</div></div>
+          </div>
+          <div class="row" id="sec-phone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-3 2a12 12 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg>
+            <div><div class="k">电话</div><div class="v">400-888-XXXX（示例占位） / 021-XXXX-XXXX</div></div>
+          </div>
+          <div class="row" id="sec-email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></svg>
+            <div><div class="k">邮箱</div><div class="v">atelier@tp-couture.com（示例占位）</div></div>
+          </div>
+          <div class="socials">
+            <a href="#" aria-label="微信" title="微信"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 4C5 4 2 6.7 2 10c0 1.9 1 3.5 2.6 4.6L4 17l2.7-1.3c.8.2 1.6.3 2.3.3h.6a5.6 5.6 0 01-.3-1.8C9.3 11 12.3 8.5 16 8.5c.3 0 .6 0 .9.05C16 5.9 12.9 4 9 4zM6.5 9.2a1 1 0 110 2 1 1 0 010-2zm5 0a1 1 0 110 2 1 1 0 010-2zM16 10c-3.3 0-6 2.2-6 4.9 0 2.7 2.7 4.9 6 4.9.6 0 1.2-.1 1.8-.3L21 20l-.5-1.9C21.6 17.4 22 16.2 22 15c0-2.7-2.7-4.9-6-4.9zm-2 3.4a.9.9 0 110 1.8.9.9 0 010-1.8zm4 0a.9.9 0 110 1.8.9.9 0 010-1.8z"/></svg></a>
+            <a href="#" aria-label="小红书" title="小红书"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8v8M7 12h3M14 8v8M14 8c1.5 1 1.5 7 0 8M17 8v8"/></svg></a>
+            <a href="#" aria-label="微博" title="微博"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 12c-3 0-5.5 1.8-5.5 4s2.5 4 5.5 4 5.5-1.8 5.5-4-2.5-4-5.5-4zm10-6c-2.5 0-4.5 1.7-4.5 3.8 0 .5.1.9.3 1.3-1.4.5-2.6 1.4-3.3 2.6-.3-.2-.7-.3-1.1-.3-1.6 0-2.9 1.2-2.9 2.7 0 .3.1.6.2.9-1 .4-1.7 1.2-1.7 2.2 0 1.4 1.6 2.6 3.7 2.6.9 0 1.8-.2 2.5-.6.9 0 1.8-.2 2.5-.6.4 1.3 1.7 2.2 3.2 2.2 1.9 0 3.4-1.4 3.4-3.2 0-1.2-.6-2.2-1.6-2.9.4-2.4-.5-4.7-2.2-6.2.5-.2 1-.6 1.4-1 .2.1.4.1.6.1 1 0 1.8-.8 1.8-1.8S21 6 20 6c-.4 0-.8.2-1 2z"/></svg></a>
+            <a href="#" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </section>
+</main>
+
+<!-- ===== BOOKING MODAL ===== -->
+<div class="modal" id="bookingModal">
+  <div class="modal-box">
+    <button class="modal-close" data-close aria-label="关闭">&times;</button>
+    <div class="modal-head"><div class="eyebrow">Reservation</div><h3>预约咨询</h3></div>
+    <div class="modal-body" id="bookingMount"></div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">云栖高定
+        <p>传承我国匠心的女装高定礼服工坊。婚礼 · 红毯 · 晚宴 · 典礼。</p>
+      </div>
+      <div class="foot-links">
+        <a data-page="home">首页</a>
+        <a data-page="story">关于品牌</a>
+        <a data-page="works">礼服作品</a>
+        <a data-page="journey">定制</a>
+        <a data-page="contact">联系我们</a>
+      </div>
+      <div class="foot-socials">
+        <a href="#" aria-label="微信"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 4C5 4 2 6.7 2 10c0 1.9 1 3.5 2.6 4.6L4 17l2.7-1.3c.8.2 1.6.3 2.3.3h.6a5.6 5.6 0 01-.3-1.8C9.3 11 12.3 8.5 16 8.5c.3 0 .6 0 .9.05C16 5.9 12.9 4 9 4zM6.5 9.2a1 1 0 110 2 1 1 0 010-2zm5 0a1 1 0 110 2 1 1 0 010-2zM16 10c-3.3 0-6 2.2-6 4.9 0 2.7 2.7 4.9 6 4.9.6 0 1.2-.1 1.8-.3L21 20l-.5-1.9C21.6 17.4 22 16.2 22 15c0-2.7-2.7-4.9-6-4.9zm-2 3.4a.9.9 0 110 1.8.9.9 0 010-1.8zm4 0a.9.9 0 110 1.8.9.9 0 010-1.8z"/></svg></a>
+        <a href="#" aria-label="小红书"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8v8M7 12h3M14 8v8M14 8c1.5 1 1.5 7 0 8M17 8v8"/></svg></a>
+        <a href="#" aria-label="微博"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 12c-3 0-5.5 1.8-5.5 4s2.5 4 5.5 4 5.5-1.8 5.5-4-2.5-4-5.5-4zm10-6c-2.5 0-4.5 1.7-4.5 3.8 0 .5.1.9.3 1.3-1.4.5-2.6 1.4-3.3 2.6-.3-.2-.7-.3-1.1-.3-1.6 0-2.9 1.2-2.9 2.7 0 .3.1.6.2.9-1 .4-1.7 1.2-1.7 2.2 0 1.4 1.6 2.6 3.7 2.6.9 0 1.8-.2 2.5-.6.9 0 1.8-.2 2.5-.6.4 1.3 1.7 2.2 3.2 2.2 1.9 0 3.4-1.4 3.4-3.2 0-1.2-.6-2.2-1.6-2.9.4-2.4-.5-4.7-2.2-6.2.5-.2 1-.6 1.4-1 .2.1.4.1.6.1 1 0 1.8-.8 1.8-1.8S21 6 20 6c-.4 0-.8.2-1 2z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 云栖高定 · 沪ICP备XXXXXXXX号（占位） · 传承匠心 · 东方高定</div>
+  </div>
+</footer>
+
+<script>
+let allWorks = [];
+
+/* ---------- API ---------- */
+async function fetchWorks() {
+  try {
+    const res = await fetch('/api/works');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    return Array.isArray(data) ? data : [];
+  } catch (e) {
+    console.warn('fetch /api/works error:', e);
+    return [];
+  }
+}
+
+/* ---------- HELPERS ---------- */
+const sceneClass = s => ({婚礼:'wedding',红毯:'redcarpet',晚宴:'banquet',典礼:'ceremony'}[s] || 'brand');
+
+function workCard(w) {
+  const craft = Array.isArray(w.craft_highlights) ? w.craft_highlights : (w.craft ? w.craft : []);
+  const cover = (Array.isArray(w.images) && w.images.length) ? w.images[0] : '';
+  const tag = `<span class="tag">${escHtml(w.scene || '通用')}</span>`;
+  // 有封面图则注入铺满图片，加载失败隐藏、透出 .ph 的纯色占位兜底；标签始终叠加在最上层
+  const hero = cover
+    ? `<img class="ph-img" src="${escHtml(cover)}" alt="${escHtml(w.name || '')}" loading="lazy" onerror="this.style.display='none'">${tag}`
+    : tag;
+  return `<div class="card" data-work="${w.id || w.name}">
+    <div class="ph ${sceneClass(w.scene)}">${hero}</div>
+    <div class="card-body"><div class="meta">${escHtml(w.fabric || '')}</div><h3>${escHtml(w.name || '')}</h3><p>${escHtml(craft.join(' · '))}</p></div>
+  </div>`;
+}
+
+function renderGrid(containerId, list) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  if (!list || list.length === 0) {
+    container.innerHTML = `<div style="text-align:center;padding:40px 0;color:var(--muted);grid-column:1/-1">暂无作品，请先在后台添加</div>`;
+    return;
+  }
+  container.innerHTML = list.map(workCard).join('');
+}
+
+/* ---------- PAGE LOAD ---------- */
+(async function init() {
+  allWorks = await fetchWorks();
+
+  // 首页精选作品：恢复为原有三列卡片网格，取 allWorks 前 3 件渲染
+  renderGrid('homeWorks', allWorks.slice(0, 3));
+
+  // 拉取后台可编辑内容（content_block），覆盖静态默认文案
+  renderHomeContent();
+  renderStoryContent();
+
+  // 关注我们：右侧 3 张社交卡片（工坊日常风格）已在 HTML 静态渲染，无需 JS 注入（原 #socialWall 占位逻辑已移除）
+
+  // 当前场景（默认婚礼）
+  let currentScene = '婚礼';
+  // 分页：每页 2 件（临时改小以便用当前 seed 数据验收分页效果；验收后改回 6）
+  const WORKS_PAGE_SIZE = 3;
+  // 场景 → 英文键：用于分页状态对象 key，避免中文直接做 key 的歧义（每个场景独立维护页码）
+  const SCENE_KEYS = { '婚礼': 'wedding', '红毯': 'redcarpet', '晚宴': 'banquet', '典礼': 'ceremony' };
+  // 每个场景独立维护当前页码（示例：{ wedding:1, redcarpet:1, banquet:1, ceremony:1 }）
+  const pageState = { wedding: 1, redcarpet: 1, banquet: 1, ceremony: 1 };
+
+  function renderWorksPage() {
+    // 按场景过滤，再按该场景独立维护的页码切出当前页数据
+    const filtered = allWorks.filter(w => w.scene === currentScene);
+    const pageSize = WORKS_PAGE_SIZE;
+    const sceneKey = SCENE_KEYS[currentScene] || currentScene;
+    const page = pageState[sceneKey] || 1;
+    const startIdx = (page - 1) * pageSize;
+    const pageItems = filtered.slice(startIdx, startIdx + pageSize);
+    renderGrid('worksGrid', pageItems);
+    // 渲染分页控件（总数 ≤ 单页容量时不显示）
+    renderPagination(filtered.length, page, pageSize, currentScene);
+  }
+
+  // 百度风格分页控件渲染：total=作品总数, currentPage=当前页, pageSize=每页容量, scene=当前场景（用于区分状态）
+  function renderPagination(total, currentPage, pageSize, scene) {
+    const mount = document.getElementById('worksPagination');
+    if (!mount) return;
+    // 作品总数 ≤ 单页容量：隐藏分页控件
+    if (total <= pageSize) { mount.style.display = 'none'; mount.innerHTML = ''; return; }
+    const totalPages = Math.ceil(total / pageSize);
+    const cur = Math.min(Math.max(currentPage, 1), totalPages);
+    // 构造页码序列（百度风格：首尾页恒显，当前页附近展开，远处用省略号）
+    const pages = [];
+    if (totalPages <= 7) {
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
+    } else {
+      pages.push(1);
+      if (cur > 4) pages.push('...');
+      const start = Math.max(2, cur - 1);
+      const end = Math.min(totalPages - 1, cur + 1);
+      for (let i = start; i <= end; i++) pages.push(i);
+      if (cur < totalPages - 3) pages.push('...');
+      pages.push(totalPages);
+    }
+    // 生成单个按钮
+    const btn = (label, page, opts = {}) => {
+      const cls = opts.nav ? 'pg pg-nav' : 'pg pg-num';
+      const act = opts.active ? ' active' : '';
+      const dis = opts.disabled ? ' disabled' : '';
+      return `<button type="button" class="${cls}${act}"${dis} data-pg="${page}">${label}</button>`;
+    };
+    let html = btn('上一页', cur - 1, { nav: true, disabled: cur <= 1 });
+    pages.forEach(p => {
+      if (p === '...') html += `<span class="pg-ellipsis">…</span>`;
+      else html += btn(p, p, { active: p === cur });
+    });
+    html += btn('下一页', cur + 1, { nav: true, disabled: cur >= totalPages });
+    mount.style.display = '';
+    mount.innerHTML = html;
+  }
+
+  // Tab 切换
+  document.getElementById('workTabs').addEventListener('click', e => {
+    const t = e.target.closest('.tab');
+    if (!t) return;
+    document.querySelectorAll('#workTabs .tab').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    currentScene = t.dataset.scene;
+    pageState[SCENE_KEYS[currentScene]] = 1;   // 切换场景时该场景页码重置为第 1 页
+    renderWorksPage();
+  });
+
+  // 分页控件点击：上一页/下一页/页码数字（事件委托到 #worksPagination 容器）
+  document.getElementById('worksPagination').addEventListener('click', e => {
+    e.stopPropagation(); // 隔离：分页点击不冒泡到全局 [data-page] 导航处理器，确保翻页不误触页面切换
+    const b = e.target.closest('button[data-pg]');
+    if (!b || b.disabled) return;
+    const page = parseInt(b.dataset.pg, 10);
+    if (isNaN(page)) return;
+    pageState[SCENE_KEYS[currentScene]] = page;   // 仅更新当前场景页码（各场景独立维护）
+    renderWorksPage();   // 翻页只重渲染作品列表，不切换整页
+  });
+
+  // 首次渲染作品页
+  renderWorksPage();
+
+  // 作品详情：打开“详情页级”大尺寸面板（接近全屏，含主图 + 缩略图切换 + 信息 + 详细描述）
+  // 作品详情：渲染为独立整页视图（非弹窗），注入 #workDetailMount；挂到 window 供全局点击处理复用
+  window.renderWorkDetail = function(id) {
+    const w = allWorks.find(x => String(x.id) === String(id));
+    if (!w) return;
+    const craft = Array.isArray(w.craft_highlights) ? w.craft_highlights : (w.craft ? w.craft : []);
+    const imgs = Array.isArray(w.images) ? w.images : [];
+    // 生成作品详细描述：优先取 description 字段；缺失时基于名称/场景/面料/工艺自动生成有质感的占位描述
+    const buildWorkDesc = (ww) => {
+      const raw = (ww.description || ww.desc || '').trim();
+      if (raw) return escHtml(raw);
+      const scene = ww.scene || '高级定制';
+      const fabric = ww.fabric || '精选面料';
+      const craftTxt = (Array.isArray(ww.craft_highlights) && ww.craft_highlights.length) ? ww.craft_highlights.join('、') : '传统手工艺';
+      return `「${escHtml(ww.name || '本作品')}」专为${escHtml(scene)}场合而设计，以${escHtml(fabric)}为主料，融合${escHtml(craftTxt)}等匠心工艺，呈现兼具雕塑感与流动性的优雅廓形。`
+        + `整件礼服承袭云栖高定“量体裁衣”的传统，从版型确立到手工收尾历经数十道工序，每一道轮廓都贴合身形、流转自如。`
+        + `无论是静立还是行走，皆能在光影间流露从容而克制的气质，是值得珍藏一生的礼服之作。`;
+    };
+    // 主图：取 images[0]；无图则场景色占位 + “暂无图片”
+    const hero = imgs.length
+      ? `<img id="workHeroImg" src="${escHtml(imgs[0])}" alt="${escHtml(w.name||'')}" loading="lazy" onerror="this.style.display='none'">`
+      : `<div class="ph ${sceneClass(w.scene)}">暂无图片</div>`;
+    // 缩略图：取 images[1..3]，点击切换主图（无则整块不渲染）
+    const thumbs = imgs.slice(1, 4).map(u => `
+      <button type="button" class="thumb" data-src="${escHtml(u)}">
+        <img src="${escHtml(u)}" alt="缩略图" loading="lazy" onerror="this.style.visibility='hidden'">
+      </button>`).join('');
+    // 工艺标签：胶囊样式
+    const tags = craft.map(c => `<span>${escHtml(c)}</span>`).join('');
+    // 详细描述：优先取 description 字段；缺失时自动生成有质感的占位描述
+    const descHtml = buildWorkDesc(w);
+    document.getElementById('workDetailMount').innerHTML = `
+      <div class="work-detail">
+        <div class="work-main">
+          <div class="work-hero">${hero}</div>
+          ${thumbs ? `<div class="work-thumbs">${thumbs}</div>` : ''}
+        </div>
+        <div class="work-info">
+          <div class="eyebrow">${escHtml(w.scene || '通用')}</div>
+          <h2 class="work-title">${escHtml(w.name || '')}</h2>
+          <div class="work-meta">${escHtml(w.scene || '-')} · ${escHtml(w.fabric || '-')}</div>
+          ${tags ? `<div class="work-tags">${tags}</div>` : ''}
+          <p class="work-desc">${descHtml}</p>
+          <button class="btn-book" data-book style="width:100%;margin-top:auto">预约咨询定制</button>
+        </div>
+      </div>`;
+    // 缩略图点击：切换主图并高亮选中态（无主图 img 时跳过）
+    const mount = document.getElementById('workDetailMount');
+    const heroImg = mount.querySelector('#workHeroImg');
+    mount.querySelectorAll('.work-thumbs .thumb').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (heroImg) heroImg.src = btn.dataset.src;
+        mount.querySelectorAll('.work-thumbs .thumb').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  }
+
+  // 深链接：URL 带 ?work=<id> 时（直接访问/刷新）打开对应详情页（数据已加载，renderWorkDetail 已挂载）
+  const deepId = new URLSearchParams(location.search).get('work');
+  if (deepId) {
+    const dw = allWorks.find(x => String(x.id) === deepId);
+    if (dw) { renderWorkDetail(dw.id); goPage('work-detail'); }
+  }
+})();
+
+// 点击作品卡片 → 进入作品详情整页视图（非弹窗）
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-work]');
+  if (c) {
+    const key = c.dataset.work;
+    const w = allWorks.find(x => String(x.id) === key) || allWorks.find(x => x.name === key);
+    if (w) {
+      renderWorkDetail(w.id);
+      goPage('work-detail');
+      // 更新 URL，使详情页可刷新/分享（?work=<id>）
+      history.replaceState({}, '', location.pathname + '?work=' + encodeURIComponent(w.id));
+    }
+  }
+});
+
+// 详情页“返回礼服作品”按钮：回到作品列表并清除 URL 参数
+document.getElementById('workBackBtn').addEventListener('click', () => {
+  goPage('works');
+  history.replaceState({}, '', location.pathname);
+});
+
+/* ---------- MODALS ---------- */
+function openModal(id){ document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(el){ el.classList.remove('open'); document.body.style.overflow=''; }
+document.querySelectorAll('.modal').forEach(m=>{
+  m.addEventListener('click', e=>{ if(e.target===m || e.target.hasAttribute('data-close')) closeModal(m); });
+});
+
+/* ---------- 首页可编辑内容（content_block，公共接口） ---------- */
+function escHtml(s){ return (s==null?"":String(s)).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+async function renderHomeContent(){
+  try{
+    const res = await fetch('/api/content/home');
+    if(!res.ok) return;                       // 公共接口失败则保留静态默认文案
+    const blocks = await res.json();
+    const map = {};
+    (blocks||[]).forEach(b=>{ map[b.section_key] = b; });
+
+    // hero：标题 + 副标题合成为大标题
+    const hero = map['hero'];
+    if(hero){
+      const t = hero.title || '';
+      const c = hero.content || '';
+      const h1 = document.getElementById('heroTitle');
+      if(h1) h1.innerHTML = escHtml(t) + (c ? '<br/>' + escHtml(c) : '');
+    }
+    // craft：章节标题 + 引导语
+    const craft = map['craft'];
+    if(craft){
+      if(craft.title){ const el=document.getElementById('craftTitle'); if(el) el.textContent = craft.title; }
+      if(craft.content){ const el=document.getElementById('craftIntro'); if(el) el.textContent = craft.content; }
+    }
+    // social：社交媒体墙「引导语」由后台可编辑（标题“社交媒体墙”按当前设计固定，不随后台 social.title 覆盖，保持导航下拉文案一致）
+    const social = map['social'];
+    if(social){
+      if(social.content){ const el=document.getElementById('socialContent'); if(el) el.textContent = social.content; }
+    }
+    // 渲染其它未在固定槽位映射的后台区块，避免新增内容“前台看不到”
+    const known = ['hero','craft','social'];
+    const extra = (blocks||[]).filter(b=>!known.includes(b.section_key));
+    const host = document.getElementById('extraContent');
+    if(host){
+      host.innerHTML = extra.length ? `<div class="container">` + extra.map(b=>`
+        <section class="block" style="background:#FFFFFF">
+          ${b.title ? `<div class="section-head"><h2>${escHtml(b.title)}</h2><div class="gold-rule center"></div></div>` : ''}
+          ${b.content ? `<p style="color:var(--muted);max-width:720px;margin:0 auto;text-align:center">${escHtml(b.content)}</p>` : ''}
+          ${(b.images||[]).map(u=>`<div style="text-align:center;margin-top:18px"><img src="${escHtml(u)}" style="max-width:440px;display:inline-block;border:1px solid var(--line)"></div>`).join('')}
+        </section>`).join('') + `</div>` : '';
+    }
+  }catch(e){
+    console.warn('首页内容加载失败，使用静态默认文案：', e);
+  }
+}
+
+/* ---------- 品牌故事页可编辑内容（content_block，公共接口） ---------- */
+async function renderStoryContent(){
+  try{
+    const res = await fetch('/api/content/story');
+    if(!res.ok) return;                       // 公共接口失败则保留静态默认文案
+    const blocks = await res.json();
+    const map = {};
+    (blocks||[]).forEach(b=>{ map[b.section_key] = b; });
+    // heritage / aesthetics：标题 + 段落，按 data-section 覆盖
+    ['heritage','aesthetics'].forEach(key=>{
+      const b = map[key];
+      if(!b) return;
+      if(b.title){
+        const t = document.querySelector('[data-section="'+key+'-title"]');
+        if(t) t.textContent = b.title;
+      }
+      if(b.content){
+        const c = document.querySelector('[data-section="'+key+'-content"]');
+        if(c) c.textContent = b.content;
+      }
+      // heritage：“工坊一隅”配图由 images[0] 控制（content_block.images 与 home/hero 同源）
+      if(key==='heritage'){
+        const ph = document.getElementById('heritagePhoto');
+        if(ph){
+          const old = ph.querySelector('img[data-heritage-img]');
+          if(old) old.remove();
+          const imgs = Array.isArray(b.images) ? b.images : [];
+          if(imgs.length){
+            const img = document.createElement('img');
+            img.src = imgs[0];
+            img.alt = b.title || '工坊一隅';
+            img.setAttribute('data-heritage-img','');
+            img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1';
+            ph.insertBefore(img, ph.firstChild);
+          }
+        }
+      }
+    });
+    // materials_global：标题 + 四张面料卡片（content 为 JSON 数组字符串）
+    const mg = map['materials_global'];
+    if(mg){
+      if(mg.title){
+        const t = document.querySelector('[data-section="materials_global-title"]');
+        if(t) t.textContent = mg.title;
+      }
+      if(mg.content){
+        const cards = parseMaterialCards(mg.content);
+        if(cards && cards.length){
+          const host = document.getElementById('materialsGlobal');
+          if(host){
+            host.innerHTML = cards.map(c=>`
+              <div class="card"><div class="card-body"><h3>${escHtml(c.title)}</h3><p>${escHtml(c.content)}</p></div></div>`).join('');
+          }
+        }
+      }
+    }
+
+    // intro：品牌缘起长文（对应 PRD §5.2 intro 区块）
+    // 后台「内容管理 > 品牌故事」维护 intro.content，前台按下方的 data-section 锚点覆盖该段静态文案；
+    // 若接口失败或后台未配置 intro 区块，则保留现有静态默认文案（静默回退）。
+    const intro = map['intro'];
+    if(intro && intro.content){
+      const el = document.querySelector('[data-section="intro-content"]');
+      if(el) el.textContent = intro.content;  // 用后台内容替换品牌缘起长文
+    }
+  }catch(e){
+    console.warn('品牌故事内容加载失败，使用静态默认文案：', e);
+  }
+}
+
+// 将 materials_global 的 content（JSON 数组字符串）解析为 [{title, content}]
+// 解析失败（非 JSON / 非数组）返回 null，前端保留静态 4 张卡片兜底
+function parseMaterialCards(s){
+  try{
+    const data = JSON.parse(s);
+    if(Array.isArray(data)){
+      return data
+        .filter(x=>x && (x.title || x.content))
+        .map(x=>({title:String(x.title||''), content:String(x.content||'')}));
+    }
+  }catch(_){}
+  return null;
+}
+
+/* ---------- BOOKING FORM TEMPLATE ---------- */
+function bookingFormHTML(id){
+  return `<form class="booking-form" id="${id}" novalidate>
+    <div class="field">
+      <label>预约类型 <span class="req">*</span></label>
+      <div class="radio-row">
+        <label><input type="radio" name="type" value="定制询盘" checked> 定制询盘</label>
+        <label><input type="radio" name="type" value="预约量体"> 预约量体</label>
+        <label><input type="radio" name="type" value="预约试穿"> 预约试穿</label>
+      </div>
+    </div>
+    <div class="field">
+      <label for="${id}-name">姓名 <span class="req">*</span></label>
+      <input id="${id}-name" name="name" type="text" placeholder="请输入您的姓名" autocomplete="name">
+      <div class="form-error" data-err="name"></div>
+    </div>
+    <div class="field">
+      <label for="${id}-phone">手机号 <span class="req">*</span></label>
+      <input id="${id}-phone" name="phone" type="tel" placeholder="11 位手机号" autocomplete="tel">
+      <div class="form-error" data-err="phone"></div>
+    </div>
+    <div class="field">
+      <label for="${id}-wechat">微信（选填）</label>
+      <input id="${id}-wechat" name="wechat" type="text" placeholder="选填">
+    </div>
+    <div class="field">
+      <label for="${id}-scene">意向场合（选填）</label>
+      <select id="${id}-scene" name="scene">
+        <option value="">请选择</option>
+        <option>婚礼</option><option>红毯</option><option>晚宴</option><option>典礼</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="${id}-date">期望日期（选填）</label>
+      <input id="${id}-date" name="date" type="date">
+    </div>
+    <div class="field">
+      <label for="${id}-budget">预算区间（选填）</label>
+      <select id="${id}-budget" name="budget">
+        <option value="">请选择</option>
+        <option>5万以下</option><option>5-10万</option><option>10-20万</option><option>20万以上</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="${id}-msg">留言（选填）</label>
+      <textarea id="${id}-msg" name="msg" placeholder="告诉我们您的场合、气质与想象…"></textarea>
+    </div>
+    <div class="field">
+      <label for="${id}-img">参考图上传（选填，1–5 张，jpg/png/webp，单张 ≤ 5MB）</label>
+      <input id="${id}-img" name="img" type="file" accept=".jpg,.jpeg,.png,.webp" multiple>
+      <div class="file-hint" data-files></div>
+      <div class="form-error" data-err="img"></div>
+    </div>
+    <button type="submit" class="btn-submit">提交预约</button>
+    <div class="form-success">
+      <div class="ok">&#10003;</div>
+      <h3>提交成功</h3>
+      <p>感谢您的预约，我们的工艺顾问将尽快与您联系。</p>
+    </div>
+  </form>`;
+}
+
+document.getElementById('bookingMount').innerHTML = bookingFormHTML('bfModal');  // 预约弹窗表单（data-book 触发，始终保留）
+
+document.querySelectorAll('form.booking-form').forEach(form=>{
+  const fileInput = form.querySelector('input[name="img"]');
+  const fileHint = form.querySelector('[data-files]');
+  fileInput.addEventListener('change', ()=>{
+    const f = fileInput.files;
+    fileHint.textContent = f.length ? `已选 ${f.length} 张：${[...f].map(x=>x.name).join('、')}` : '';
+  });
+
+  form.addEventListener('submit', async e=>{
+    e.preventDefault();
+    const err = (k,msg)=>{ form.querySelector(`[data-err="${k}"]`).textContent = msg||''; };
+    ['name','phone','img'].forEach(k=>err(k,''));
+
+    let ok = true;
+    const name = form.querySelector('[name="name"]').value.trim();
+    const phone = form.querySelector('[name="phone"]').value.trim();
+
+    if(!name){ err('name','请填写姓名'); ok=false; }
+    if(!/^1[3-9]\d{9}$/.test(phone)){ err('phone','请输入有效的 11 位手机号'); ok=false; }
+
+    const files = fileInput.files;
+    if(files.length>5){ err('img','最多上传 5 张参考图'); ok=false; }
+    else{
+      for(const f of files){
+        if(!/\.(jpg|jpeg|png|webp)$/i.test(f.name)){ err('img','仅支持 jpg/png/webp 格式'); ok=false; break; }
+        if(f.size > 5*1024*1024){ err('img',`「${f.name}」超过 5MB`); ok=false; break; }
+      }
+    }
+
+    if(!ok) return;
+
+    // 真正调用后端 API
+try {
+    const payload = {
+        type: form.querySelector('[name="type"]:checked')?.value || '定制询盘',
+        name: name,
+        phone: phone,
+        wechat: form.querySelector('[name="wechat"]')?.value || '',
+        scene: form.querySelector('[name="scene"]')?.value || '',
+        expected_date: form.querySelector('[name="date"]')?.value || null,
+        budget: form.querySelector('[name="budget"]')?.value || null,
+        message: form.querySelector('[name="msg"]')?.value || ''
+    };
+
+    const res = await fetch('/api/appointments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.detail || '提交失败');
+    }
+
+    await res.json();
+    // 提交成功，显示成功界面
+    form.querySelectorAll('.field, .btn-submit').forEach(el=>el.style.display='none');
+    form.querySelector('.form-success').classList.add('show');
+
+} catch (e) {
+    alert('❌ 提交失败：' + e.message);
+}
+  });
+});
+
+/* ---------- NAVIGATION ---------- */
+function goPage(p){
+  const target = document.getElementById('page-'+p);
+  if (!target) return; // 防御：目标页面不存在时直接返回，避免空指针（如分页按钮误触发导航）
+  document.querySelectorAll('.page').forEach(s=>s.classList.remove('active'));
+  target.classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active', a.dataset.page===p));
+  document.querySelectorAll('#mobileMenu a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('mobileMenu').classList.remove('open');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('click', e=>{
+  const nav = e.target.closest('[data-page]');
+  if(nav){ e.preventDefault(); goPage(nav.dataset.page); }
+});
+
+/* ---------- 导航下拉菜单（动态读取后台内容，悬停展开） ---------- */
+/* 定位函数：根据页面与区块 key 找到要滚动到的元素；优先区块 id，退化到 data-section，最后回退到整页 */
+function locateSection(page, key){
+  // 1) 区块级 id（如 sec-hero / sec-step1 / sec-info）
+  let el = document.getElementById('sec-'+key);
+  if(el) return el;
+  // 2) 匠心页复用后台区块的 data-section 锚点（intro-content / heritage-title 等）
+  el = document.querySelector('[data-section="'+key+'-title"]')
+     || document.querySelector('[data-section="'+key+'-content"]')
+     || document.querySelector('[data-section="'+key+'"]');
+  if(el) return el;
+  // 3) 首页 craft/social 复用已有 h2 id（#craftTitle / #socialTitle）
+  if(page==='home'){
+    const m={'craft':'craftTitle','social':'socialTitle','hero':'sec-hero'};
+    const id=m[key];
+    if(id){ el=document.getElementById(id); if(el) return el; }
+  }
+  // 4) 兜底：整页
+  return document.getElementById('page-'+page);
+}
+
+/* 生成一列下拉内容（分类小标题 + 内部项）的 HTML 片段 */
+function colHTML(cat, inner){
+  return `<div class="nav-drop-col"><div class="nav-drop-cat">${escHtml(cat)}</div>${inner}</div>`;
+}
+
+/* 初始化导航下拉：为每个 .nav-dropdown 调用对应 API 动态生成多列下拉内容 */
+async function initNavDropdowns(){
+  // 各菜单项下拉配置：type 决定数据来源
+  const CONFIG = {
+    home:    {type:'home'},                                                   // 首页：固定四项短标签，无分类标题
+    story:   {type:'brand'},                                                  // 关于品牌：固定四项短标签，无分类标题
+    works:   {type:'works',   apiWorks:'/api/works', apiSeries:'/api/series'},// 礼服作品：双列（按场景 / 按系列）
+    journey: {type:'content', api:'/api/content/journey', cat:'定制旅程'},   // 定制：单列“定制旅程”
+  };
+  const boxes = Array.from(document.querySelectorAll('.nav-dropdown[data-dropdown]'));
+  await Promise.all(boxes.map(async box=>{
+    const key = box.dataset.dropdown;
+    const cfg = CONFIG[key];
+    if(!cfg){ box.innerHTML=''; return; }   // 无配置（未出现在 CONFIG 中的菜单项）清空，不显示下拉
+    try{
+      let cols = '';
+      if(cfg.type==='works'){
+        // 并行拉取作品与系列：场景用于激活场景 Tab，系列名称作为“按系列”列
+        const [works, series] = await Promise.all([
+          fetch(cfg.apiWorks).then(r=>r.json()),
+          fetch(cfg.apiSeries).then(r=>r.json()),
+        ]);
+        const scenes = [...new Set((works||[]).map(w=>w.scene).filter(Boolean))];
+        const seriesList = (series||[]).filter(s=>s&&s.name);
+        // 列一：按场景（婚礼/红毯/晚宴/典礼），点击激活对应场景 Tab
+        const sceneCol = scenes.length
+          ? scenes.map(s=>`<a class="nav-drop-item" data-target-page="works" data-target-scene="${escHtml(s)}">${escHtml(s)}</a>`).join('')
+          : `<div class="nav-drop-empty">暂无作品</div>`;
+        // 列二：按系列（系列名称），点击同样激活其对应场景 Tab
+        const seriesCol = seriesList.length
+          ? seriesList.map(s=>`<a class="nav-drop-item" data-target-page="works" data-target-scene="${escHtml(s.scene||'')}">${escHtml(s.name)}</a>`).join('')
+          : `<div class="nav-drop-empty">暂无系列</div>`;
+        cols = colHTML('按场景', sceneCol) + colHTML('按系列', seriesCol);
+      } else if(cfg.type==='content'){
+        // 内容区块：列出每个区块标题，点击切页并定位到对应区块
+        const data = await fetch(cfg.api).then(r=>r.json());
+        const items = (data||[]).length
+          ? (data||[]).map(b=>`<a class="nav-drop-item" data-target-page="${key}" data-target-section="${escHtml(b.section_key||'')}">${escHtml(b.title||'')}</a>`).join('')
+          : `<div class="nav-drop-empty">暂无内容</div>`;
+        cols = colHTML(cfg.cat, items);
+      } else if(cfg.type==='brand'){
+        // 关于品牌：固定四项短标签（缘起 / 定制 / 面料 / 气韵），无分类标题，点击定位到对应区块
+        const items = [
+          ['缘起','intro'],
+          ['定制','heritage'],
+          ['面料','materials_global'],
+          ['气韵','aesthetics'],
+        ].map(([t,k])=>`<a class="nav-drop-item" data-target-page="story" data-target-section="${k}">${t}</a>`).join('');
+        cols = `<div class="nav-drop-col">${items}</div>`;
+      } else if(cfg.type==='home'){
+        // 首页：固定四项短标签（精选作品 / 匠心工艺 / 定制之旅 / 社交媒体墙），无分类标题，点击定位到首页对应区块
+        const items = [
+          ['精选作品','works'],
+          ['匠心工艺','craft'],
+          ['定制之旅','journey'],
+          ['社交媒体墙','social'],
+        ].map(([t,k])=>`<a class="nav-drop-item" data-target-page="home" data-target-section="${k}">${t}</a>`).join('');
+        cols = `<div class="nav-drop-col">${items}</div>`;
+      }
+      box.innerHTML = cols;
+      // 为每个分类标题与子链接设置递增的 animation-delay，实现展开时逐个淡入的“活性”效果
+      box.querySelectorAll('.nav-drop-cat, .nav-drop-item').forEach((el,i)=>{
+        el.style.animationDelay = (i*0.05).toFixed(2) + 's';
+      });
+    }catch(err){
+      // 接口异常：显示占位，不阻断页面其余功能
+      box.innerHTML = colHTML(cfg.cat||'菜单', `<div class="nav-drop-empty">暂无内容</div>`);
+      box.querySelectorAll('.nav-drop-cat, .nav-drop-item').forEach((el,i)=>{
+        el.style.animationDelay = (i*0.05).toFixed(2) + 's';
+      });
+    }
+  }));
+
+  // 悬停交互：进入立即展开（0ms），移出延迟 0.25s 收起（仅桌面 hover 设备，移动端无悬停）
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.nav-item').forEach(li=>{
+      const box = li.querySelector('.nav-dropdown');
+      if(!box || !box.children.length) return;   // 无内容的菜单项不绑定悬停
+      let timer = null;
+      li.addEventListener('mouseenter', ()=>{ clearTimeout(timer); box.classList.add('open'); });
+      li.addEventListener('mouseleave', ()=>{ timer = setTimeout(()=>box.classList.remove('open'), 250); });
+    });
+  }
+}
+
+/* 下拉项点击：切换页面并定位到对应区块（或激活作品场景 Tab） */
+document.addEventListener('click', e=>{
+  const item = e.target.closest('.nav-drop-item');
+  if(!item) return;
+  e.preventDefault();
+  const page = item.dataset.targetPage;
+  if(item.dataset.targetScene){
+    // 礼服作品：切到作品页并激活对应场景 Tab
+    goPage('works');
+    const tab = document.querySelector('#workTabs .tab[data-scene="'+item.dataset.targetScene+'"]');
+    if(tab) setTimeout(()=>tab.click(), 60);
+    setTimeout(()=>{ const el=document.getElementById('page-works'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }, 80);
+  } else {
+    // 内容类：切到对应页并滚动到区块位置
+    goPage(page);
+    setTimeout(()=>{ const el=locateSection(page, item.dataset.targetSection); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }, 120);
+  }
+});
+
+document.getElementById('hamburger').addEventListener('click', ()=>{
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') document.querySelectorAll('.modal.open').forEach(closeModal); });
+
+/* ---------- BOOKING TRIGGER ---------- */
+document.addEventListener('click', e=>{
+  if(e.target.closest('[data-book]')){ e.preventDefault();
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.querySelectorAll('.modal.open').forEach(m=>{ if(m.id!=='bookingModal') closeModal(m); });
+    const mf = document.getElementById('bfModal');
+    if(mf){
+      mf.querySelectorAll('.field,.btn-submit').forEach(el=>el.style.display='');
+      mf.querySelector('.form-success').classList.remove('show');
+      mf.querySelector('[data-files]').textContent='';
+      mf.reset();
+    }
+    openModal('bookingModal');
+  }
+});
+
+/* ---------- HERO 轮播图控制 ---------- */
+/* 功能：首页 Hero 区多图自动轮播（淡入淡出），底部圆点指示当前张数，
+   鼠标悬停暂停、移出继续；尊重系统“减少动态效果”偏好时仅显示首图不自动播放。 */
+function initHeroCarousel(){
+  const root = document.getElementById('heroCarousel');   // 轮播图容器
+  const dotsWrap = document.getElementById('heroDots');   // 圆点容器
+  if(!root || !dotsWrap) return;
+
+  const slides = Array.from(root.querySelectorAll('.hero-slide')); // 所有轮播图节点
+  if(slides.length <= 1) return;                          // 单图无需轮播，直接静态展示
+
+  // 按图片数量动态生成对应的圆点按钮
+  dotsWrap.innerHTML = slides.map((_, i) =>
+    `<button type="button" aria-label="查看第 ${i+1} 张"></button>`
+  ).join('');
+  const dots = Array.from(dotsWrap.querySelectorAll('button'));
+
+  const DELAY = 4500;               // 自动轮播间隔（毫秒）：每 4.5 秒切换一张
+  let idx = 0;                      // 当前显示图片的索引
+  let timer = null;                 // 自动轮播定时器（null 表示未启动）
+
+  // 切换到指定索引图片：旧图淡出（移除 active）、新图淡入（添加 active），并同步圆点高亮
+  function show(next){
+    slides[idx].classList.remove('active');
+    dots[idx].classList.remove('active');
+    idx = (next + slides.length) % slides.length;  // 取模实现循环（末张→首张）
+    slides[idx].classList.add('active');
+    dots[idx].classList.add('active');
+  }
+  // 启动自动轮播（防重复启动）
+  function start(){
+    if(timer) return;
+    timer = setInterval(() => show(idx + 1), DELAY);
+  }
+  // 停止自动轮播（hover 暂停时调用）
+  function stop(){
+    if(timer){ clearInterval(timer); timer = null; }
+  }
+
+  // 圆点点击：跳转到对应图片，并重置自动轮播计时
+  dots.forEach((d, i) => d.addEventListener('click', () => { show(i); stop(); start(); }));
+
+  // 鼠标悬停暂停、移出继续（绑定在 Hero 容器上）
+  const hero = root.closest('.hero');
+  if(hero){
+    hero.addEventListener('mouseenter', stop);
+    hero.addEventListener('mouseleave', start);
+  }
+
+  // 尊重系统“减少动态效果”偏好：仅展示首图，不自动播放
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  show(0);                          // 初始显示第 1 张
+  if(!reduceMotion) start();        // 非降级偏好下启动自动轮播
+}
+initHeroCarousel();                 // 脚本位于页面底部，DOM 已就绪，直接初始化
+/* 右上角图标工具栏：占位图标（搜索/收藏/用户）点击弹出“功能开发中”轻量提示 */
+function showNavToast(msg){
+  // 复用同一个 toast 节点：首次创建、之后只更新文案与显隐状态，避免重复堆叠
+  let t = document.getElementById('navToast');
+  if(!t){ t = document.createElement('div'); t.id='navToast'; t.className='nav-toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._timer);                       // 清除上一次未结束的隐藏计时器
+  t._timer = setTimeout(()=>t.classList.remove('show'), 1800);  // 1.8s 后自动消失
+}
+// 仅为占位图标绑定提示；带 data-book 的预约图标交给全局预约弹窗逻辑处理，不在此拦截
+document.querySelectorAll('.nav-icons [data-placeholder]').forEach(btn=>{
+  btn.addEventListener('click', ()=> showNavToast('功能开发中'));
+});
+
+initNavDropdowns();                // 初始化导航下拉（动态读取后台内容/作品，悬停展开）
+</script>
+</body>
+</html>

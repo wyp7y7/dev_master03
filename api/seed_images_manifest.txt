@@ -1,0 +1,16 @@
+未能自动下载全部图片，请手动补充以下样槽的图片：
+
+1) 打开 Unsplash（https://unsplash.com）或 Pexels（https://pexels.com）搜索对应关键词；
+2) 下载一张 ≥1200×1600、暖色调/柔和的礼服图；
+3) 存入 api/static/uploads/ 目录，命名为 seed_work_XX.jpg；
+4) 在后台「内容管理」或数据库里把对应 /static/uploads/seed_work_XX.jpg 填到 work.images / content_block.images。
+
+已完成下载的样槽：
+
+缺失的样槽（请手动补齐）：
+  - [婚礼] 关键词: wedding gown elegant
+  - [红毯] 关键词: red carpet gown sparkly
+  - [晚宴] 关键词: evening gown luxury
+  - [典礼] 关键词: ceremony dress white
+  - [婚礼] 关键词: wedding dress bride
+  - [晚宴] 关键词: elegant gown woman

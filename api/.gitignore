@@ -1,0 +1,19 @@
+# 运行时生成的数据库
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 上传文件（本地存储，MVP）
+static/uploads/*
+static/references/*
+!static/uploads/.gitkeep
+!static/references/.gitkeep
+
+# 环境变量
+.env

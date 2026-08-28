@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>云栖高定 · 后台管理</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* —— 色彩体系（沿用 TP 高定工坊前台官网 · 东方极简配色）—— */
+    --gold:#C9A96E;            /* 主色 · 金线 */
+    --gold2:#B8954A;           /* 主色悬停 · 深金 */
+    --bg:#F5F0E8;              /* 页面背景 · 米白 */
+    --card:#FFFFFF;            /* 卡片/表格/弹窗背景 · 纯白 */
+    --head:#F0EBE0;            /* 分割线/表头 · 暖灰 */
+    --ink:#1A1A1A;             /* 文字主色 · 墨黑 */
+    --ink2:#6B6B6B;            /* 文字辅助 · 中灰 */
+    --ink3:#999999;            /* 文字浅色 · 浅灰 */
+    --border:#E5E0D6;          /* 边框色 · 暖灰边框 */
+    --sidebar:#1A1A1A;         /* 深色侧边栏 · 墨黑 */
+    --side-ink:#C9C2B5;        /* 侧栏文字 */
+    --side-muted:#8C867A;      /* 侧栏文字 · 次级 */
+    --danger:#B4452F;          /* 危险/删除 */
+    --shadow:0 2px 12px rgba(26,26,26,.06);
+    --serif:"Noto Serif SC","思源宋体","PingFang SC",serif;
+    --sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-weight:400;
+    line-height:1.6;-webkit-font-smoothing:antialiased;font-size:14px}
+  button{font-family:inherit;cursor:pointer}
+  input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+  .hidden{display:none!important}
+  .serif{font-family:var(--serif)}
+
+  /* ============ 通用按钮 ============ */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;
+    border-radius:8px;border:1px solid var(--gold);background:var(--gold);color:#fff;font-size:14px;
+    font-weight:500;cursor:pointer;transition:.18s;letter-spacing:.02em}
+  .btn:hover{background:var(--gold2);border-color:var(--gold2)}
+  .btn.block{width:100%}
+  .btn.ghost{background:transparent;color:var(--gold);border-color:var(--gold)}
+  .btn.ghost:hover{background:rgba(201,169,110,.1)}
+  .btn.sm{padding:7px 14px;font-size:13px}
+  .btn.danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+  .btn.danger:hover{background:var(--danger);color:#fff}
+  .btn:disabled,.pg.disabled{opacity:.45;cursor:not-allowed}
+  .icon-btn{width:38px;height:38px;border:1px solid var(--border);border-radius:8px;background:#fff;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink2);
+    font-size:16px;transition:.15s}
+  .icon-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ============ 登录视图 ============ */
+  .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+    background:radial-gradient(circle at 30% 20%,#FBF7EF,#F5F0E8 70%)}
+  .login-card{width:100%;max-width:390px;background:var(--card);border:1px solid var(--border);
+    box-shadow:0 12px 40px rgba(26,26,26,.08);padding:44px 36px;text-align:center;border-radius:14px}
+  .login-card .brand{font-family:var(--serif);font-size:28px;letter-spacing:.14em;font-weight:600;margin-bottom:6px}
+  .login-card .brand .accent{color:var(--gold)}
+  .login-card .sub{color:var(--ink2);font-size:13px;margin-bottom:30px;letter-spacing:.06em}
+  .login-card input{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:9px;
+    background:#fff;margin-bottom:14px;outline:none;transition:.15s}
+  .login-card input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,110,.12)}
+  .msg{font-size:13px;margin-top:4px;min-height:16px}
+  .msg.err{color:var(--danger)}
+  .msg.ok{color:#3c7a4e}
+
+  /* ============ 主布局：深色侧栏 + 浅色内容 ============ */
+  .app{min-height:100vh}
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:220px;background:var(--sidebar);color:var(--side-ink);
+    display:flex;flex-direction:column;transition:width .22s ease;z-index:50;overflow:hidden}
+  .sidebar.mini{width:72px}
+  .sidebar.mini:hover{width:220px;box-shadow:8px 0 28px rgba(0,0,0,.22)}
+  .side-logo{display:flex;align-items:center;gap:11px;height:62px;padding:0 18px;
+    border-bottom:1px solid rgba(255,255,255,.07);flex:0 0 auto}
+  .logo-mark{width:34px;height:34px;border-radius:9px;background:var(--gold);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:600;font-size:14px;flex:0 0 34px}
+  .logo-text{font-family:var(--serif);font-size:16px;color:#fff;letter-spacing:.1em;white-space:nowrap}
+  .side-nav{flex:1;overflow-y:auto;overflow-x:hidden;padding:10px 0}
+  .side-nav::-webkit-scrollbar{width:6px}
+  .side-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:3px}
+
+  .nav-group{margin-bottom:2px}
+  .nav-parent{display:flex;align-items:center;gap:12px;padding:12px 18px;cursor:pointer;
+    color:var(--side-muted);font-weight:500;font-size:14px;transition:.15s;white-space:nowrap}
+  .nav-parent:hover{color:#fff;background:rgba(255,255,255,.05)}
+  .np-icon,.ni-icon{width:20px;height:20px;flex:0 0 20px;display:flex;align-items:center;justify-content:center;color:inherit}
+  .nav-parent .caret{margin-left:auto;font-size:10px;transition:transform .2s;color:var(--side-muted)}
+  .nav-group.open .caret{transform:rotate(180deg)}
+  .submenu{display:none;padding:2px 0 8px}
+  .nav-group.open .submenu{display:block}
+  .nav-item{display:flex;align-items:center;gap:12px;padding:10px 18px 10px 48px;cursor:pointer;
+    color:var(--side-muted);font-size:13.5px;transition:.15s;white-space:nowrap;border-left:3px solid transparent}
+  .nav-item:hover{color:#fff;background:rgba(201,169,110,.08)}
+  .nav-item.active{color:var(--gold);border-left-color:var(--gold);background:rgba(201,169,110,.14)}
+  .nav-group.active-group > .nav-parent{color:#fff}
+  .nav-group.active-group > .nav-parent .np-icon{color:var(--gold)}
+
+  /* mini（折叠）态 */
+  .sidebar.mini .label,.sidebar.mini .caret{display:none}
+  .sidebar.mini .nav-parent,.sidebar.mini .nav-item{justify-content:center;padding-left:0;padding-right:0}
+  .sidebar.mini .submenu{display:none}
+  .sidebar.mini:hover .label,.sidebar.mini:hover .caret{display:inline}
+  .sidebar.mini:hover .nav-parent,.sidebar.mini:hover .nav-item{justify-content:flex-start;padding-left:18px;padding-right:18px}
+  .sidebar.mini:hover .submenu{display:block}
+  .sidebar.mini .logo-text{display:none}
+  .sidebar.mini:hover .logo-text{display:inline}
+
+  .content{margin-left:220px;transition:margin-left .22s ease;min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+  .content.mini{margin-left:72px}
+
+  /* 顶栏 */
+  .topbar{height:62px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;
+    justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:30}
+  .topbar .left{display:flex;align-items:center;gap:14px}
+  .breadcrumb{font-size:14px;color:var(--ink2)}
+  .crumb-root{color:var(--ink);font-weight:500;font-family:var(--serif)}
+  .crumb-sep{margin:0 9px;color:var(--ink3)}
+  .crumb-cur{color:var(--gold);font-weight:500}
+  .top-user{display:flex;align-items:center;gap:12px}
+  .tu-avatar{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--ink);
+    display:flex;align-items:center;justify-content:center;font-weight:600;font-family:var(--serif)}
+  .tu-name{font-size:14px;color:var(--ink);font-weight:500;line-height:1.2}
+  .tu-role{font-size:12px;color:var(--ink3);line-height:1.3}
+
+  .content-body{padding:26px 28px;flex:1}
+
+  /* ============ 页面通用 ============ */
+  .page-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;
+    flex-wrap:wrap;gap:10px}
+  .page-head h2{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.04em}
+  .page-head .hint{color:var(--ink2);font-size:13px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);
+    padding:20px;margin-bottom:18px}
+  .card h3{font-family:var(--serif);font-size:17px;font-weight:600;margin-bottom:14px;letter-spacing:.03em}
+  .card-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+
+  .grid{display:grid;gap:14px}
+  .grid.two{grid-template-columns:1fr 1fr}
+  .grid.three{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:1100px){.grid.two,.grid.three{grid-template-columns:1fr}}
+  label{display:block;font-size:12px;color:var(--ink2);margin-bottom:5px;letter-spacing:.02em}
+  .field input,.field select,.field textarea,.filters input,.filters select{
+    width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;
+    color:var(--ink);outline:none;transition:.15s;font-size:14px}
+  .field input:focus,.field select:focus,.field textarea:focus,
+  .filters input:focus,.filters select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,110,.12)}
+  .field textarea{resize:vertical;min-height:70px}
+
+  /* 表格 */
+  .card table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+  th{background:var(--head);color:var(--ink2);font-weight:500;font-size:12.5px;letter-spacing:.03em;white-space:nowrap}
+  tbody tr{transition:background .12s}
+  tbody tr:hover{background:var(--bg)}
+  tbody tr:last-child td{border-bottom:none}
+  .row-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+  .tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--border)}
+  .tab{padding:10px 18px;font-size:14px;color:var(--ink2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:.15s}
+  .tab:hover{color:var(--gold)}
+  .tab.active{color:var(--gold);border-bottom-color:var(--gold);font-weight:500}
+  .filters{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}
+  .filters .field{flex:1;min-width:140px}
+
+  /* 标签 */
+  .tag{display:inline-block;font-size:12px;padding:3px 11px;border:1px solid var(--gold);color:var(--gold);
+    border-radius:20px;background:rgba(201,169,110,.08);letter-spacing:.02em}
+  .tag.off{color:var(--ink2);border-color:var(--border);background:transparent}
+  .tag.pending{color:#9a7b2e;border-color:#9a7b2e;background:rgba(154,123,46,.08)}
+  .tag.processing{color:#3f6f8f;border-color:#3f6f8f;background:rgba(63,111,143,.07)}
+  .tag.done{color:#3c7a4e;border-color:#3c7a4e;background:rgba(60,122,78,.08)}
+
+  /* 媒体库 */
+  .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+  .media-cell{border:1px solid var(--border);background:var(--card);padding:10px;border-radius:10px}
+  .media-cell img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;margin-bottom:8px;border-radius:6px}
+  .media-cell .m-cat{font-size:12px;color:var(--ink2)}
+  .media-cell .m-name{font-size:12px;color:var(--ink3);word-break:break-all;margin:4px 0 8px}
+
+  /* 分页 */
+  .pager{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:12px;flex-wrap:wrap}
+  .pg-info{font-size:13px;color:var(--ink3)}
+  .pg-btns{display:flex;gap:6px}
+  .pg{min-width:32px;height:32px;padding:0 8px;border:1px solid var(--border);background:#fff;border-radius:7px;
+    color:var(--ink2);cursor:pointer;font-size:13px;transition:.15s}
+  .pg:hover{border-color:var(--gold);color:var(--gold)}
+  .pg.active{background:var(--gold);border-color:var(--gold);color:#fff}
+
+  /* 弹窗 */
+  .modal-mask{position:fixed;inset:0;background:rgba(26,26,26,.5);display:flex;align-items:center;
+    justify-content:center;padding:24px;z-index:60}
+  .modal{width:100%;max-width:560px;max-height:90vh;overflow-y:auto;background:var(--card);
+    border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.25);padding:26px}
+  .modal h3{font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:18px;color:var(--ink)}
+  .modal .close{float:right;background:none;border:none;font-size:22px;color:var(--ink3);cursor:pointer;line-height:1;margin:-4px -4px 0 0}
+  .modal .close:hover{color:var(--ink)}
+  .modal .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+
+  .empty{color:var(--ink3);font-size:14px;padding:22px;text-align:center}
+  .empty-card{text-align:center;padding:48px 24px}
+  .empty-card .empty-illo{color:var(--gold);display:flex;justify-content:center;margin-bottom:14px}
+  .empty-card h3{color:var(--ink);font-family:var(--serif)}
+  .empty-card p.empty{padding:10px 0 0;max-width:480px;margin:0 auto}
+
+  /* 工作台统计卡 */
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:1100px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+  .stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);
+    padding:20px;cursor:pointer;transition:.18s;position:relative}
+  .stat-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .stat-num{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--ink);line-height:1.1}
+  .stat-label{font-size:13px;color:var(--ink2);margin-top:8px}
+  .stat-ico{position:absolute;top:18px;right:18px;color:var(--gold);opacity:.9}
+
+  .toast{position:fixed;top:20px;right:20px;background:var(--ink);color:var(--bg);padding:12px 18px;
+    font-size:13px;box-shadow:var(--shadow);z-index:90;opacity:0;transform:translateY(-8px);transition:.3s;border-radius:8px}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .toast.err{background:var(--danger)}
+  .pill-link{color:var(--gold);text-decoration:underline;cursor:pointer;font-size:13px}
+  .inline-note{font-size:12px;color:var(--ink2);margin-top:6px}
+</style>
+</head>
+<body>
+
+<!-- ============ 登录视图 ============ -->
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="brand">云栖<span class="accent">高定</span></div>
+    <div class="sub">后台管理 · COUTURE ATELIER</div>
+    <input id="username" placeholder="管理员账号" autocomplete="username" />
+    <input id="password" type="password" placeholder="密码" autocomplete="current-password" />
+    <button class="btn block" onclick="doLogin()">登 录</button>
+    <div id="loginMsg" class="msg"></div>
+  </div>
+</div>
+
+<!-- ============ 主应用 ============ -->
+<div id="appView" class="app hidden">
+  <!-- 深色可折叠侧边栏 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="side-logo">
+      <span class="logo-mark">TP</span>
+      <span class="logo-text">云栖高定</span>
+    </div>
+    <nav class="side-nav" id="nav"></nav>
+  </aside>
+
+  <!-- 浅色内容区 -->
+  <div class="content" id="content">
+    <header class="topbar">
+      <div class="left">
+        <button class="icon-btn" id="collapseBtn" onclick="toggleSidebar()" title="收起 / 展开侧栏">☰</button>
+        <div class="breadcrumb">
+          <span class="crumb-root">云栖高定后台管理</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-cur" id="crumbCur">工作台</span>
+        </div>
+      </div>
+      <div class="top-user">
+        <div class="tu-avatar" id="tuAvatar">A</div>
+        <div class="tu-meta">
+          <div class="tu-name" id="tuName">—</div>
+          <div class="tu-role" id="tuRole">—</div>
+        </div>
+        <button class="btn ghost sm" onclick="doLogout()">退出</button>
+      </div>
+    </header>
+    <main class="content-body">
+      <div id="moduleContent"></div>
+    </main>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+/* ============================================================
+ * 配置：后端地址。
+ * - 若以 file:// 直接双击打开：使用 "http://localhost:8000"（需后端已启动且 CORS 允许）。
+ * - 若把本文件放进 api/static/ 由后端同源托管：自动用相对路径 ""（无跨域问题，最稳）。
+ * ============================================================ */
+const API_BASE = (location.protocol === "file:") ? "http://localhost:8000" : "";
+
+/* ---------- 图标（极简线性 SVG，currentColor 继承侧栏/金色） ---------- */
+const ICONS = {
+  dashboard:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  page:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',
+  works:'<rect x="3" y="5" width="14" height="14" rx="1"/><circle cx="8" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 4 3"/>',
+  media:'<rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="8.5" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 6 4"/>',
+  customer:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 6.5a3 3 0 0 1 0 5.5"/><path d="M16.5 14.5a5.5 5.5 0 0 1 4.5 5.5"/>',
+  appointment:'<rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 9h18M8 3v4M16 3v4"/>',
+  story:'<path d="M12 21s-7-4.6-9-9a4.6 4.6 0 0 1 9-2 4.6 4.6 0 0 1 9 2c-2 4.4-9 9-9 9z"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  dept:'<rect x="9" y="3" width="6" height="4" rx="1"/><rect x="3" y="17" width="6" height="4" rx="1"/><rect x="15" y="17" width="6" height="4" rx="1"/><path d="M12 7v4M12 11H6v6M12 11h6v6"/>',
+  setting:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>',
+  password:'<rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  log:'<rect x="6" y="4" width="12" height="17" rx="1.5"/><path d="M9 4a3 3 0 0 1 6 0"/><path d="M9 11h6M9 15h6"/>',
+};
+function icon(name){ const p = ICONS[name] || ICONS.page;
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">${p}</svg>`; }
+
+/* ---------- 基础工具 ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+let TOKEN = localStorage.getItem("tp_token") || "";
+let ME = null;
+
+function toast(text, isErr=false){
+  const t = $("#toast"); t.textContent = text; t.className = "toast show" + (isErr?" err":"");
+  setTimeout(()=>t.className="toast", 2200);
+}
+async function api(method, path, {body, isForm}={}) {
+    const headers = {};
+    const token = localStorage.getItem('tp_token');
+    if (token) headers["Authorization"] = "Bearer " + token;
+    let payload;
+    if (isForm) {
+        payload = body;
+    } else if (body !== undefined) {
+        headers["Content-Type"] = "application/json";
+        payload = JSON.stringify(body);
+    }
+    let res;
+    const fullPath = path.startsWith('http') ? path : (location.origin + path);
+    try {
+        res = await fetch(fullPath, {method, headers, body: payload});
+    } catch (netErr) {
+        throw new Error("无法连接后端 (" + fullPath + ")。请确认后端已启动");
+    }
+    if (res.status === 401) {
+        localStorage.removeItem('tp_token');
+        throw new Error("登录已失效，请重新登录");
+    }
+    let data = null;
+    const ct = res.headers.get("content-type") || "";
+    if (ct.includes("application/json")) data = await res.json();
+    else if (method.toUpperCase() !== "GET") {
+        const txt = await res.text();
+        try { data = JSON.parse(txt); } catch (_e) {}
+    }
+    if (!res.ok) {
+        const detail = (data && (data.detail || data.message)) || ("HTTP " + res.status);
+        throw new Error(typeof detail === "string" ? detail : JSON.stringify(detail));
+    }
+    return data;
+}
+function esc(s){ return (s==null?"":String(s)).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function statusTag(s){
+  const map={pending:"待处理",processing:"处理中",done:"已完成"};
+  return `<span class="tag ${s}">${map[s]||s}</span>`;
+}
+function onTag(s){ return s==="online"?'<span class="tag">上架</span>':'<span class="tag off">下架</span>'; }
+
+/* ---------- 登录 / 登出 ---------- */
+async function doLogin(){
+  const msg = $("#loginMsg"); msg.textContent="";
+  const username = $("#username").value.trim();
+  const password = $("#password").value;
+  if(!username || !password){ msg.className="msg err"; msg.textContent="请输入账号与密码"; return; }
+  try{
+    const data = await api("POST","/api/admin/login",{body:{username,password}});
+    TOKEN = data.access_token; localStorage.setItem("tp_token", TOKEN);
+    ME = data.user;                       // {id, username, role}
+    enterApp();
+  }catch(e){ msg.className="msg err"; msg.textContent = e.message; }
+}
+function doLogout(){ TOKEN=""; ME=null; localStorage.removeItem("tp_token"); $("#appView").classList.add("hidden"); $("#loginView").classList.remove("hidden"); }
+
+function roleLabel(r){ return ({admin:"管理员", editor:"编辑", viewer:"访客"})[r] || r; }
+
+/* ============================================================
+ * 菜单结构（可折叠侧边栏 · 一级 + 二级）
+ * 角色可见性：叶子节点携带 roles，父级在有任一可见子节点时显示
+ * ============================================================ */
+const MENU = [
+  { label:"仪表盘", icon:"dashboard", children:[
+    { mod:"dashboard", label:"工作台", icon:"dashboard", roles:["admin","editor","viewer"] },
+  ]},
+  { label:"内容管理", icon:"folder", children:[
+    { mod:"content", label:"页面管理", icon:"page", roles:["admin","editor"] },
+    { mod:"works",   label:"作品 · 系列", icon:"works", roles:["admin","editor"] },
+    { mod:"media",   label:"媒体库", icon:"media", roles:["admin","editor"] },
+  ]},
+  { label:"客户管理", icon:"customer", children:[
+    { mod:"appointments", label:"预约管理", icon:"appointment", roles:["admin","editor","viewer"] },
+    { mod:"stories", label:"客户故事", icon:"story", roles:["admin","editor"] },
+  ]},
+  { label:"系统管理", icon:"setting", children:[
+    { mod:"users", label:"用户管理", icon:"user", roles:["admin"] },
+    { mod:"departments", label:"部门管理", icon:"dept", roles:["admin"] },
+    { mod:"settings", label:"系统设置", icon:"setting", roles:["admin"] },
+    { mod:"password", label:"修改密码", icon:"password", roles:["admin","editor","viewer"] },
+  ]},
+  { label:"操作日志", icon:"log", children:[
+    { mod:"logs", label:"日志查询", icon:"log", roles:["admin","editor"] },
+  ]},
+];
+/* 叶子 mod -> {group, label, icon} 速查 */
+const MODULE_INFO = {};
+MENU.forEach(g => g.children.forEach(c => MODULE_INFO[c.mod] = {group:g.label, label:c.label, icon:c.icon}) );
+
+function firstAllowedMod(){
+  for(const g of MENU) for(const c of g.children) if(ME && c.roles.includes(ME.role)) return c.mod;
+  return "content";
+}
+
+/* ---------- 进入应用 ---------- */
+async function enterApp(){
+  if(!ME){
+    try{ const r = await api("GET","/api/admin/me"); ME = {id:r.id, username:r.username, role:r.role}; }
+    catch(e){ doLogout(); return; }
+  }
+  $("#loginView").classList.add("hidden");
+  $("#appView").classList.remove("hidden");
+  $("#tuName").textContent = ME ? ME.username : "已登录";
+  $("#tuRole").textContent = ME ? roleLabel(ME.role) : "";
+  $("#tuAvatar").textContent = ME ? (ME.username||"A").slice(0,1).toUpperCase() : "A";
+  if(localStorage.getItem("tp_sidebar_mini")==="1"){ $("#sidebar").classList.add("mini"); $("#content").classList.add("mini"); }
+  renderNav();
+  switchModule(firstAllowedMod());
+}
+function toggleSidebar(){
+  const s=$("#sidebar"), c=$("#content");
+  const mini = !s.classList.contains("mini");
+  s.classList.toggle("mini", mini); c.classList.toggle("mini", mini);
+  localStorage.setItem("tp_sidebar_mini", mini ? "1" : "0");
+}
+
+/* ---------- 侧边栏渲染（一级/二级 + 折叠） ---------- */
+function renderNav(){
+  const groups = MENU.map(g=>{
+    const children = g.children.filter(c => ME && c.roles.includes(ME.role));
+    if(!children.length) return "";
+    const items = children.map(c=>`<div class="nav-item" data-mod="${c.mod}">
+        <span class="ni-icon">${icon(c.icon)}</span><span class="label">${c.label}</span></div>`).join("");
+    return `<div class="nav-group">
+      <div class="nav-parent" data-group="${esc(g.label)}">
+        <span class="np-icon">${icon(g.icon)}</span><span class="label">${esc(g.label)}</span><span class="caret">▾</span>
+      </div>
+      <div class="submenu">${items}</div></div>`;
+  }).join("");
+  $("#nav").innerHTML = groups;
+  $$("#nav .nav-parent").forEach(p=> p.addEventListener("click",()=>{
+    if($("#sidebar").classList.contains("mini")) return;   // 折叠态由 hover 展开
+    p.parentElement.classList.toggle("open");
+  }));
+  $$("#nav .nav-item").forEach(el=> el.addEventListener("click",()=> switchModule(el.dataset.mod)));
+}
+
+function switchModule(mod){
+  $$("#nav .nav-item").forEach(el=> el.classList.toggle("active", el.dataset.mod===mod));
+  $$("#nav .nav-group").forEach(g=> g.classList.remove("open","active-group"));
+  const item = $(`#nav .nav-item[data-mod="${mod}"]`);
+  if(item){ const grp = item.closest(".nav-group"); if(grp){ grp.classList.add("open","active-group"); } }
+  const info = MODULE_INFO[mod];
+  if(info) $("#crumbCur").innerHTML = `${esc(info.group)} <span class="crumb-sep">/</span> ${esc(info.label)}`;
+  const map = {
+    dashboard:renderDashboard, content:renderContent, works:renderWorks, media:renderMedia,
+    appointments:renderAppointments, stories:renderStories, users:renderUsers,
+    departments:renderDepartments, settings:renderSettings, password:renderPassword, logs:renderLogs,
+  };
+  (map[mod]||renderContent)();
+}
+
+/* ---------- 客户端分页（通用，作用于已加载的整表） ---------- */
+const PAGER = {};
+function paintTable(tbody, rowsArr, key, pageSize=10){
+  if(!PAGER[key]) PAGER[key] = {page:1};
+  const total = rowsArr.length;
+  const pages = Math.max(1, Math.ceil(total/pageSize));
+  if(PAGER[key].page > pages) PAGER[key].page = pages;
+  const p = PAGER[key].page;
+  const start = (p-1)*pageSize;
+  const cols = tbody.closest("table").querySelectorAll("th").length;
+  tbody.innerHTML = total
+    ? rowsArr.slice(start, start+pageSize).join("")
+    : `<tr><td colspan="${cols}" class="empty">暂无数据</td></tr>`;
+  const card = tbody.closest(".card");
+  let pager = card.querySelector(".pager");
+  if(!pager){ pager = document.createElement("div"); pager.className = "pager"; card.appendChild(pager); }
+  if(total <= pageSize){ pager.innerHTML = ""; return; }
+  let btns = `<button class="pg ${p<=1?'disabled':''}" data-pg="${p-1}">‹</button>`;
+  for(let i=1;i<=pages;i++) btns += `<button class="pg ${i===p?'active':''}" data-pg="${i}">${i}</button>`;
+  btns += `<button class="pg ${p>=pages?'disabled':''}" data-pg="${p+1}">›</button>`;
+  pager.innerHTML = `<span class="pg-info">共 ${total} 条 · 第 ${p}/${pages} 页</span><div class="pg-btns">${btns}</div>`;
+  pager.querySelectorAll("[data-pg]").forEach(b=> b.addEventListener("click",()=>{
+    if(b.classList.contains("disabled")) return;
+    PAGER[key].page = +b.dataset.pg; paintTable(tbody, rowsArr, key, pageSize);
+  }));
+}
+
+/* ============================================================
+ * 工作台（仪表盘）
+ * ============================================================ */
+async function renderDashboard(){
+  $("#moduleContent").innerHTML = `<div class="page-head"><h2>工作台</h2><span class="hint">关键数据概览</span></div>
+    <div class="stat-grid" id="statGrid"><div class="empty">加载中…</div></div>`;
+  const grid = $("#statGrid");
+  const stats = [
+    {key:"appointments", icon:"appointment", label:"总预约数", mod:"appointments"},
+    {key:"pending",      icon:"appointment", label:"待处理预约", mod:"appointments"},
+    {key:"works",        icon:"works",       label:"作品总数",   mod:"works"},
+    {key:"series",       icon:"works",       label:"系列数",     mod:"works"},
+    {key:"media",        icon:"media",       label:"媒体素材",   mod:"media"},
+  ];
+  const data = {};
+  try{ const list = await api("GET","/api/appointments");
+       data.appointments = list.length; data.pending = list.filter(a=>a.status==="pending").length; }catch(e){}
+  try{ data.works = (await api("GET","/api/works")).length; }catch(e){}
+  try{ data.series = (await api("GET","/api/series")).length; }catch(e){}
+  try{ data.media = (await api("GET","/api/media")).length; }catch(e){}
+  if(ME && ME.role==="admin"){
+    try{ data.users = (await api("GET","/api/users")).length; stats.push({key:"users",icon:"user",label:"用户数",mod:"users"}); }catch(e){}
+    try{ data.departments = (await api("GET","/api/departments")).length; stats.push({key:"departments",icon:"dept",label:"部门数",mod:"departments"}); }catch(e){}
+  }
+  grid.innerHTML = stats.map(s=>`<div class="stat-card" onclick="switchModule('${s.mod}')">
+      <span class="stat-ico">${icon(s.icon)}</span>
+      <div class="stat-num">${data[s.key]??"—"}</div>
+      <div class="stat-label">${s.label}</div></div>`).join("");
+}
+
+/* ============================================================
+ * 客户故事（模块规划中，优雅占位，不破坏任何功能）
+ * ============================================================ */
+function renderStories(){
+  $("#moduleContent").innerHTML = `<div class="page-head"><h2>客户故事</h2><span class="hint">增强品牌信任感的客户案例</span></div>
+    <div class="card empty-card">
+      <div class="empty-illo">${icon("story")}</div>
+      <h3>模块规划中</h3>
+      <p class="empty">「客户故事」用于沉淀高端客户的定制案例与口碑，是品牌信任建设的重要模块。后端接口正在规划，敬请期待。</p>
+    </div>`;
+}
+
+/* ============================================================
+ * 模块：内容管理（content_block，按 page_key 编辑）
+ * ============================================================ */
+const PAGE_KEYS = [
+  {key:"home", label:"首页"},
+  {key:"story", label:"品牌故事"},
+  {key:"journey", label:"定制旅程"},
+  {key:"contact", label:"联系我们"},
+];
+async function renderContent(){
+  let html = `<div class="page-head"><h2>页面管理</h2><span class="hint">按页面维护区块文案与图片（公共接口按 page_key 读取）</span></div>
+    <div class="tabs">${PAGE_KEYS.map(p=>`<div class="tab" data-pk="${p.key}">${p.label}</div>`).join("")}</div>
+    <div id="contentBody"></div>`;
+  $("#moduleContent").innerHTML = html;
+  $$(".tab").forEach(t=>t.addEventListener("click",()=>loadContent(t.dataset.pk)));
+  loadContent("home");
+}
+async function loadContent(pageKey){
+  $$(".tab").forEach(t=>t.classList.toggle("active", t.dataset.pk===pageKey));
+  const body = $("#contentBody");
+  body.innerHTML = `<div class="empty">加载中…</div>`;
+  try{
+    const blocks = await api("GET","/api/content/"+pageKey);
+    if(!blocks.length){ body.innerHTML = `<div class="card"><div class="empty">该页面暂无区块，可在下方新增。</div></div>`; }
+    else{
+      body.innerHTML = blocks.map((b,i)=>`
+        <div class="card">
+          <h3>区块 #${i+1} · <code>${esc(b.section_key)}</code></h3>
+          <div class="grid two">
+            <div class="field"><label>section_key（唯一）</label><input data-k="section_key" value="${esc(b.section_key)}"></div>
+            <div class="field"><label>排序 sort_order</label><input data-k="sort_order" type="number" value="${b.sort_order??0}"></div>
+            <div class="field"><label>标题 title</label><input data-k="title" value="${esc(b.title)}"></div>
+          </div>
+          <div class="field" style="margin-top:12px"><label>正文 content</label><textarea data-k="content">${esc(b.content)}</textarea></div>
+          <div class="field" style="margin-top:12px"><label>图片 images（每行一个 URL）</label><textarea data-k="images">${(b.images||[]).join("\n")}</textarea></div>
+          <div class="row-actions" style="margin-top:12px">
+            <button class="btn sm" onclick="saveContent('${pageKey}',${b.id},this)">保存此区块</button>
+          </div>
+        </div>`).join("");
+    }
+  }catch(e){ body.innerHTML = `<div class="card"><div class="empty">加载失败：${esc(e.message)}</div></div>`; }
+}
+async function saveContent(pageKey, id, btn){
+  const card = btn.closest(".card");
+  const get = k => card.querySelector(`[data-k="${k}"]`).value;
+  const images = get("images").split("\n").map(s=>s.trim()).filter(Boolean);
+  const payload = [{
+    section_key: get("section_key").trim(),
+    title: get("title").trim() || null,
+    content: get("content").trim() || null,
+    images,
+    sort_order: parseInt(get("sort_order"))||0,
+  }];
+  try{ await api("PUT","/api/content/"+pageKey,{body:payload}); toast("已保存"); loadContent(pageKey); }
+  catch(e){ toast(e.message, true); }
+}
+
+/* ============================================================
+ * 模块：作品 · 系列
+ * ============================================================ */
+async function renderWorks(){
+  let html = `<div class="page-head"><h2>作品 · 系列</h2></div>
+    <div class="tabs">
+      <div class="tab active" data-t="series">系列 / 灵感集</div>
+      <div class="tab" data-t="works">作品 / 单品</div>
+    </div>
+    <div id="worksBody"></div>`;
+  $("#moduleContent").innerHTML = html;
+  $$(".tab").forEach(t=>t.addEventListener("click",()=>{
+    $$(".tab").forEach(x=>x.classList.toggle("active",x===t));
+    t.dataset.t==="series"?loadSeries():loadWorks();
+  }));
+  loadSeries();
+}
+async function loadSeries(){
+  const body=$("#worksBody"); body.innerHTML=`<div class="empty">加载中…</div>`;
+  try{
+    const list = await api("GET","/api/series");
+    delete PAGER.series;
+    const rows = list.map(s=>`
+      <tr><td>${esc(s.name)}</td><td><code>${esc(s.slug)}</code></td><td>${esc(s.scene||"")}</td>
+      <td>${onTag(s.status)}</td>
+      <td class="row-actions"><button class="btn sm" onclick="editSeries(${s.id})">编辑</button>
+      <button class="btn sm danger" onclick="delSeries(${s.id})">删除</button></td></tr>`);
+    body.innerHTML = `<div class="card"><div class="card-tools"><button class="btn sm" onclick="editSeries(null)">+ 新建系列</button></div>
+      <table><thead><tr><th>名称</th><th>slug</th><th>场合</th><th>状态</th><th>操作</th></tr></thead>
+      <tbody id="pb_series"></tbody></table></div>`;
+    paintTable($("#pb_series"), rows, "series");
+  }catch(e){ body.innerHTML=`<div class="card"><div class="empty">加载失败：${esc(e.message)}</div></div>`; }
+}
+async function editSeries(id){
+  let s={name:"",slug:"",scene:"",description:"",cover:"",status:"online",sort_order:0};
+  if(id){ try{ const all=await api("GET","/api/series"); s=all.find(x=>x.id===id)||s; }catch(e){ toast(e.message,true); return; } }
+  openModal(`<h3>${id?"编辑":"新建"}系列</h3>
+    <div class="grid two">
+      <div class="field"><label>名称 *</label><input id="s_name" value="${esc(s.name)}"></div>
+      <div class="field"><label>slug *</label><input id="s_slug" value="${esc(s.slug)}"></div>
+      <div class="field"><label>场合</label><input id="s_scene" value="${esc(s.scene||"")}" placeholder="婚礼/红毯/晚宴/典礼"></div>
+      <div class="field"><label>状态</label><select id="s_status"><option value="online"${s.status==="online"?" selected":""}>上架</option><option value="offline"${s.status==="offline"?" selected":""}>下架</option></select></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label>描述</label><textarea id="s_desc">${esc(s.description||"")}</textarea></div>
+    <div class="field" style="margin-top:12px"><label>封面图 URL</label><input id="s_cover" value="${esc(s.cover||"")}"></div>
+    <div class="actions"><button class="btn ghost sm" onclick="closeModal()">取消</button>
+    <button class="btn sm" onclick="submitSeries(${id})">保存</button></div>`);
+}
+async function submitSeries(id){
+  const payload={ name:$("#s_name").value.trim(), slug:$("#s_slug").value.trim(), scene:$("#s_scene").value.trim()||null,
+    description:$("#s_desc").value.trim()||null, cover:$("#s_cover").value.trim()||null, status:$("#s_status").value };
+  if(!payload.name||!payload.slug){ toast("名称与 slug 必填",true); return; }
+  try{
+    if(id) await api("PUT","/api/series/"+id,{body:payload});
+    else await api("POST","/api/series",{body:payload});
+    closeModal(); toast("已保存"); loadSeries();
+  }catch(e){ toast(e.message,true); }
+}
+async function delSeries(id){ if(!confirm("确认删除该系列？"))return; try{ await api("DELETE","/api/series/"+id); toast("已删除"); loadSeries(); }catch(e){ toast(e.message,true); } }
+
+async function loadWorks(){
+  const body=$("#worksBody"); body.innerHTML=`<div class="empty">加载中…</div>`;
+  try{
+    const [works, series] = await Promise.all([api("GET","/api/works"), api("GET","/api/series")]);
+    const sMap = Object.fromEntries(series.map(s=>[s.id,s.name]));
+    delete PAGER.works;
+    const rows = works.map(w=>`
+      <tr><td>${esc(w.name)}</td><td>${esc(sMap[w.series_id]||"—")}</td><td>${esc(w.scene||"")}</td>
+      <td>${esc(w.fabric||"")}</td><td>${onTag(w.status)}</td>
+      <td class="row-actions"><button class="btn sm" onclick="editWork(${w.id})">编辑</button>
+      <button class="btn sm danger" onclick="delWork(${w.id})">删除</button></td></tr>`);
+    body.innerHTML = `<div class="card"><div class="card-tools"><button class="btn sm" onclick="editWork(null)">+ 新建作品</button></div>
+      <table><thead><tr><th>名称</th><th>系列</th><th>场合</th><th>面料</th><th>状态</th><th>操作</th></tr></thead>
+      <tbody id="pb_works"></tbody></table></div>`;
+    paintTable($("#pb_works"), rows, "works");
+  }catch(e){ body.innerHTML=`<div class="card"><div class="empty">加载失败：${esc(e.message)}</div></div>`; }
+}
+async function editWork(id){
+  let list=[], s={name:"",series_id:null,scene:"",fabric:"",craft_highlights:[],images:[],status:"online",sort_order:0};
+  try{ list=await api("GET","/api/series"); if(id){ const all=await api("GET","/api/works"); s=all.find(x=>x.id===id)||s; } }catch(e){ toast(e.message,true); return; }
+  const opts=`<option value="">— 无 —</option>`+list.map(x=>`<option value="${x.id}"${s.series_id===x.id?" selected":""}>${esc(x.name)}</option>`).join("");
+  openModal(`<h3>${id?"编辑":"新建"}作品</h3>
+    <div class="grid two">
+      <div class="field"><label>名称 *</label><input id="w_name" value="${esc(s.name)}"></div>
+      <div class="field"><label>所属系列</label><select id="w_series">${opts}</select></div>
+      <div class="field"><label>场合</label><input id="w_scene" value="${esc(s.scene||"")}" placeholder="婚礼/红毯/晚宴/典礼"></div>
+      <div class="field"><label>面料</label><input id="w_fabric" value="${esc(s.fabric||"")}"></div>
+      <div class="field"><label>状态</label><select id="w_status"><option value="online"${s.status==="online"?" selected":""}>上架</option><option value="offline"${s.status==="offline"?" selected":""}>下架</option></select></div>
+      <div class="field"><label>排序</label><input id="w_sort" type="number" value="${s.sort_order??0}"></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label>工艺亮点（逗号分隔）</label><input id="w_craft" value="${esc((s.craft_highlights||[]).join("，"))}"></div>
+    <div class="field" style="margin-top:12px"><label>图片 images（每行一个 URL）</label><textarea id="w_images">${(s.images||[]).join("\n")}</textarea></div>
+    <div class="actions"><button class="btn ghost sm" onclick="closeModal()">取消</button>
+    <button class="btn sm" onclick="submitWork(${id})">保存</button></div>`);
+}
+async function submitWork(id){
+  const payload={ name:$("#w_name").value.trim(), series_id:$("#w_series").value?parseInt($("#w_series").value):null,
+    scene:$("#w_scene").value.trim()||null, fabric:$("#w_fabric").value.trim()||null,
+    craft_highlights:$("#w_craft").value.split(/[，,]/).map(s=>s.trim()).filter(Boolean),
+    images:$("#w_images").value.split("\n").map(s=>s.trim()).filter(Boolean),
+    status:$("#w_status").value, sort_order:parseInt($("#w_sort"))||0 };
+  if(!payload.name){ toast("名称必填",true); return; }
+  try{ if(id) await api("PUT","/api/works/"+id,{body:payload}); else await api("POST","/api/works",{body:payload});
+    closeModal(); toast("已保存"); loadWorks(); }catch(e){ toast(e.message,true); }
+}
+async function delWork(id){ if(!confirm("确认删除该作品？"))return; try{ await api("DELETE","/api/works/"+id); toast("已删除"); loadWorks(); }catch(e){ toast(e.message,true); } }
+
+/* ============================================================
+ * 模块：预约管理
+ * ============================================================ */
+async function renderAppointments(){
+  $("#moduleContent").innerHTML = `<div class="page-head"><h2>预约管理</h2>
+    <button class="btn sm" onclick="exportAppointments()">导出 CSV</button></div>
+    <div class="filters">
+      <div class="field"><label>类型</label><select id="f_type"><option value="">全部</option><option>定制询盘</option><option>预约量体</option><option>预约试穿</option></select></div>
+      <div class="field"><label>状态</label><select id="f_status"><option value="">全部</option><option value="pending">待处理</option><option value="processing">处理中</option><option value="done">已完成</option></select></div>
+      <div class="field"><label>场合</label><input id="f_scene" placeholder="婚礼/红毯…"></div>
+      <div class="field"><label>关键词（姓名/手机）</label><input id="f_q"></div>
+      <div class="field" style="flex:0"><button class="btn sm" onclick="loadAppointments()">筛选</button></div>
+    </div>
+    <div id="apptBody"></div>`;
+  loadAppointments();
+}
+function apptQuery(){
+  const p=new URLSearchParams();
+  const t=$("#f_type").value, st=$("#f_status").value, sc=$("#f_scene").value.trim(), q=$("#f_q").value.trim();
+  if(t)p.set("type",t); if(st)p.set("status",st); if(sc)p.set("scene",sc); if(q)p.set("q",q);
+  return p.toString();
+}
+async function loadAppointments(){
+  const body=$("#apptBody"); body.innerHTML=`<div class="empty">加载中…</div>`;
+  try{
+    const list = await api("GET","/api/appointments?"+apptQuery());
+    delete PAGER.appts;
+    const rows = list.map(a=>`<tr><td>${esc(a.type)}</td><td>${esc(a.name)}</td><td>${esc(a.phone)}</td><td>${esc(a.scene||"")}</td>
+      <td>${esc(a.expected_date||"")}</td><td>${esc(a.budget||"")}</td><td>${statusTag(a.status)}</td>
+      <td>${esc((a.created_at||"").replace("T"," ").slice(0,16))}</td>
+      <td><button class="btn sm" onclick="viewAppt(${a.id})">${(ME && ME.role==="viewer") ? "查看" : "查看/处理"}</button></td></tr>`);
+    body.innerHTML = `<div class="card"><table><thead><tr><th>类型</th><th>姓名</th><th>手机</th><th>场合</th><th>期望日期</th><th>预算</th><th>状态</th><th>提交时间</th><th>操作</th></tr></thead>
+      <tbody id="pb_appts"></tbody></table></div>`;
+    paintTable($("#pb_appts"), rows, "appts");
+  }catch(e){ body.innerHTML=`<div class="card"><div class="empty">加载失败：${esc(e.message)}</div></div>`; }
+}
+async function viewAppt(id){
+  let list; try{ list=await api("GET","/api/appointments?"+apptQuery()); }catch(e){ toast(e.message,true); return; }
+  const a=list.find(x=>x.id===id); if(!a){ toast("未找到",true); return; }
+  const imgs=(a.reference_images||[]).map(u=>`<a href="${esc(u)}" target="_blank"><img src="${esc(u)}" style="width:72px;height:72px;object-fit:cover;margin:4px;border:1px solid var(--border)"></a>`).join("")||"无";
+  // 角色即视图（防呆）：访客(viewer)对预约仅有只读权限，状态/备注禁用并隐藏保存按钮；
+  // 后端同样以 403 拦截 viewer 写操作，此处前端同步收敛入口，避免无效提交。
+  const isViewer = !!(ME && ME.role === "viewer");
+  const roAttr = isViewer ? "disabled" : "";   // disabled 属性：只读时禁用表单控件
+  const statusField = `<div class="field"><label>变更状态 ${isViewer?'（只读）':''}</label>`+
+    `<select id="a_status" ${roAttr}><option value="pending"${a.status==="pending"?" selected":""}>待处理</option>`+
+    `<option value="processing"${a.status==="processing"?" selected":""}>处理中</option>`+
+    `<option value="done"${a.status==="done"?" selected":""}>已完成</option></select></div>`;
+  const noteField = `<div class="field"><label>内部备注 ${isViewer?'（只读）':''}</label>`+
+    `<input id="a_note" value="${esc(a.note||"")}" ${roAttr}></div>`;
+  // 只读角色仅展示「关闭」；admin/editor 才显示「保存处理」
+  const actions = isViewer
+    ? `<div class="actions"><button class="btn ghost sm" onclick="closeModal()">关闭</button></div>`
+    : `<div class="actions"><button class="btn ghost sm" onclick="closeModal()">关闭</button>`+
+      `<button class="btn sm" onclick="saveAppt(${a.id})">保存处理</button></div>`;
+  openModal(`<h3>预约详情 #${a.id}</h3>
+    <div class="grid two" style="font-size:14px">
+      <div><b>类型：</b>${esc(a.type)}</div><div><b>状态：</b>${statusTag(a.status)}</div>
+      <div><b>姓名：</b>${esc(a.name)}</div><div><b>手机：</b>${esc(a.phone)}</div>
+      <div><b>微信：</b>${esc(a.wechat||"")}</div><div><b>场合：</b>${esc(a.scene||"")}</div>
+      <div><b>期望日期：</b>${esc(a.expected_date||"")}</div><div><b>预算：</b>${esc(a.budget||"")}</div>
+    </div>
+    <div class="field" style="margin-top:12px"><label>留言</label><div>${esc(a.message||"无")}</div></div>
+    <div class="field" style="margin-top:12px"><label>参考图</label><div>${imgs}</div></div>
+    <div class="grid two" style="margin-top:12px">
+      ${statusField}
+      ${noteField}
+    </div>
+    ${actions}`);
+}
+async function saveAppt(id){
+  try{ await api("PUT","/api/appointments/"+id+"/status",{body:{status:$("#a_status").value,note:$("#a_note").value.trim()||null}});
+    closeModal(); toast("已更新"); loadAppointments(); }catch(e){ toast(e.message,true); }
+}
+async function exportAppointments(){
+  try{ const res=await fetch(API_BASE+"/api/appointments/export?"+apptQuery(),{headers:{Authorization:"Bearer "+TOKEN}});
+    if(!res.ok) throw new Error("导出失败");
+    const blob=await res.blob(); const url=URL.createObjectURL(blob); const a=document.createElement("a");
+    a.href=url; a.download="appointments.csv"; a.click(); URL.revokeObjectURL(url); toast("已导出 CSV");
+  }catch(e){ toast(e.message,true); }
+}
+
+/* ============================================================
+ * 模块：媒体库
+ * ============================================================ */
+async function renderMedia(){
+  $("#moduleContent").innerHTML = `<div class="page-head"><h2>媒体库</h2></div>
+    <div class="card">
+      <div class="grid two">
+        <div class="field"><label>分类</label><select id="m_cat"><option>作品图</option><option>品牌图</option><option>客户故事图</option></select></div>
+        <div class="field"><label>选择图片（jpg/png/webp ≤5MB）</label><input id="m_file" type="file" accept="image/*"></div>
+      </div>
+      <button class="btn sm" style="margin-top:12px" onclick="uploadMedia()">上传</button>
+      <div id="mMsg" class="msg"></div>
+    </div>
+    <div id="mediaBody"><div class="empty">加载中…</div></div>`;
+  loadMedia();
+}
+async function uploadMedia(){
+  const f=$("#m_file").files[0]; const cat=$("#m_cat").value;
+  if(!f){ $("#mMsg").className="msg err"; $("#mMsg").textContent="请选择文件"; return; }
+  const fd=new FormData(); fd.append("category",cat); fd.append("file",f);
+  $("#mMsg").className="msg"; $("#mMsg").textContent="上传中…";
+  try{ await api("POST","/api/media/upload",{body:fd,isForm:true}); $("#mMsg").className="msg ok"; $("#mMsg").textContent="上传成功"; $("#m_file").value=""; loadMedia(); }
+  catch(e){ $("#mMsg").className="msg err"; $("#mMsg").textContent=e.message; }
+}
+async function loadMedia(){
+  const body=$("#mediaBody");
+  try{ const list=await api("GET","/api/media");
+    if(!list.length){ body.innerHTML=`<div class="card"><div class="empty">图库为空</div></div>`; return; }
+    body.innerHTML=`<div class="card"><div class="media-grid">${list.map(m=>`
+      <div class="media-cell"><img src="${esc(m.url)}" alt="${esc(m.filename)}">
+        <div class="m-cat">${esc(m.category)}</div>
+        <div class="m-name">${esc(m.filename)}</div>
+        <button class="btn sm danger block" onclick="delMedia(${m.id})">删除</button></div>`).join("")}</div></div>`;
+  }catch(e){ body.innerHTML=`<div class="card"><div class="empty">加载失败：${esc(e.message)}</div></div>`; }
+}
+async function delMedia(id){
+  if(!confirm("确认删除该图片？若已被作品/内容引用将无法删除。"))return;
+  try{ await api("DELETE","/api/media/"+id); toast("已删除"); loadMedia(); }
+  catch(e){ toast(e.message,true); }
+}
+
+/* ============================================================
+ * 模块：站点设置
+ * ============================================================ */
+const SETTING_FIELDS=[
+  ["brand_name","品牌名"],["slogan","品牌标语"],["address","地址"],["phone","电话"],
+  ["email","邮箱"],["wechat","微信"],["xiaohongshu","小红书"],["weibo","微博"],
+  ["instagram","Instagram"],["copyright","版权信息"],["icp","备案号"],
+];
+async function renderSettings(){
+  $("#moduleContent").innerHTML=`<div class="page-head"><h2>系统设置</h2></div><div id="setBody"><div class="empty">加载中…</div></div>`;
+  try{
+    const {settings}=await api("GET","/api/settings");
+    const fields=SETTING_FIELDS.map(([k,label])=>`<div class="field"><label>${label}（${k}）</label><input data-k="${k}" value="${esc(settings[k]||"")}"></div>`).join("");
+    $("#setBody").innerHTML=`<div class="card"><div class="grid two">${fields}</div>
+      <button class="btn sm" style="margin-top:14px" onclick="saveSettings()">保存设置</button></div>`;
+  }catch(e){ $("#setBody").innerHTML=`<div class="card"><div class="empty">加载失败：${esc(e.message)}</div></div>`; }
+}
+async function saveSettings(){
+  const data={}; $$("#setBody [data-k]").forEach(inp=>data[inp.dataset.k]=inp.value.trim());
+  try{ await api("PUT","/api/settings",{body:{settings:data}}); toast("已保存"); }catch(e){ toast(e.message,true); }
+}
+
+/* ============================================================
+ * 模块：操作日志
+ * ============================================================ */
+async function renderLogs(){
+  $("#moduleContent").innerHTML=`<div class="page-head"><h2>日志查询</h2><span class="hint">只读 · 记录管理员关键操作</span></div>
+    <div class="filters">
+      <div class="field"><label>动作</label><select id="l_action"><option value="">全部</option><option>login</option><option>create</option><option>update</option><option>delete</option><option>status</option><option>export</option><option>change_password</option></select></div>
+      <div class="field" style="flex:0"><button class="btn sm" onclick="loadLogs()">查询</button></div>
+    </div>
+    <div id="logBody"><div class="empty">加载中…</div></div>`;
+  loadLogs();
+}
+async function loadLogs(){
+  const body=$("#logBody"); const act=$("#l_action").value;
+  const q=act?("?action="+encodeURIComponent(act)):"";
+  try{ const list=await api("GET","/api/logs"+q+"&limit=200");
+    delete PAGER.logs;
+    const rows=list.map(l=>`<tr><td>${esc((l.created_at||"").replace("T"," ").slice(0,19))}</td><td>${l.user_id??"—"}</td>
+      <td><code>${esc(l.action)}</code></td><td>${esc(l.target_type||"")}${l.target_id!=null?" #"+l.target_id:""}</td>
+      <td>${esc(l.detail||"")}</td></tr>`);
+    body.innerHTML=`<div class="card"><table><thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>对象</th><th>明细</th></tr></thead>
+      <tbody id="pb_logs"></tbody></table></div>`;
+    paintTable($("#pb_logs"), rows, "logs");
+  }catch(e){ body.innerHTML=`<div class="card"><div class="empty">加载失败：${esc(e.message)}</div></div>`; }
+}
+
+/* ============================================================
+ * 模块：修改密码
+ * ============================================================ */
+function renderPassword(){
+  $("#moduleContent").innerHTML=`<div class="page-head"><h2>修改密码</h2></div>
+    <div class="card" style="max-width:440px">
+      <div class="field"><label>原密码</label><input id="p_old" type="password"></div>
+      <div class="field" style="margin-top:12px"><label>新密码（≥6 位）</label><input id="p_new" type="password"></div>
+      <div class="field" style="margin-top:12px"><label>确认新密码</label><input id="p_new2" type="password"></div>
+      <button class="btn sm" style="margin-top:16px" onclick="submitPassword()">更新密码</button>
+      <div id="pMsg" class="msg"></div>
+    </div>`;
+}
+async function submitPassword(){
+  const oldP=$("#p_old").value, newP=$("#p_new").value, newP2=$("#p_new2").value, msg=$("#pMsg");
+  if(!oldP||!newP){ msg.className="msg err"; msg.textContent="请填写完整"; return; }
+  if(newP.length<6){ msg.className="msg err"; msg.textContent="新密码至少 6 位"; return; }
+  if(newP!==newP2){ msg.className="msg err"; msg.textContent="两次输入不一致"; return; }
+  try{ await api("POST","/api/admin/change-password",{body:{old_password:oldP,new_password:newP}});
+    msg.className="msg ok"; msg.textContent="密码已更新"; $("#p_old").value=$("#p_new").value=$("#p_new2").value=""; toast("密码已更新"); }
+  catch(e){ msg.className="msg err"; msg.textContent=e.message; }
+}
+
+/* ============================================================
+ * 模块：用户管理（RBAC，仅 admin 可见）
+ * ============================================================ */
+function roleTag(r){
+  const m = {admin:'<span class="tag">管理员</span>', editor:'<span class="tag">编辑</span>', viewer:'<span class="tag off">访客</span>'};
+  return m[r] || r;
+}
+async function renderUsers(){
+  $("#moduleContent").innerHTML=`<div class="page-head"><h2>用户管理</h2>
+    <span class="hint">admin 专属 · 管理员不可被删除 / 禁用，至少保留一个管理员</span></div>
+    <div class="card">
+      <div class="card-tools">
+        <button class="btn sm" onclick="openUserModal(null)">+ 新增用户</button>
+        <div class="field" style="flex:0;min-width:160px;margin:0"><label>按部门筛选</label><select id="f_dept"><option value="">全部部门</option></select></div>
+        <button class="btn sm ghost" onclick="loadUsers()">筛选</button>
+      </div>
+      <div id="userBody"><div class="empty">加载中…</div></div>
+    </div>`;
+  try{
+    const depts = await api("GET","/api/departments");
+    $("#f_dept").innerHTML = '<option value="">全部部门</option>' +
+      depts.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join("");
+  }catch(e){ /* 部门接口失败不阻塞用户列表 */ }
+  loadUsers();
+}
+async function loadUsers(){
+  const body=$("#userBody"); body.innerHTML=`<div class="empty">加载中…</div>`;
+  try{
+    const did = $("#f_dept") ? $("#f_dept").value : "";
+    const q = did ? ("?department_id="+encodeURIComponent(did)) : "";
+    const list = await api("GET","/api/users"+q);
+    delete PAGER.users;
+    // 逐行构建用户表格；防呆：自己与 admin 角色账号不可删除，禁用删除按钮避免误操作锁户
+    const rows = list.map(u=>{
+        const isSelf = ME && ME.id === u.id;     // 不能删除当前登录的自己
+        const isAdmin = u.role === "admin";      // 管理员账号不可删除（至少保留一个 admin）
+        const delDisabled = isSelf || isAdmin;
+        const delBtn = delDisabled
+          ? `<button class="btn sm danger" disabled title="${isSelf?'不能删除自己':'管理员账号不可删除'}">删除</button>`
+          : `<button class="btn sm danger" onclick="delUser(${u.id},'${esc(u.username)}')">删除</button>`;
+        return `<tr>
+        <td>${u.id}</td>
+        <td>${esc(u.username)}</td>
+        <td>${roleTag(u.role)}</td>
+        <td>${esc(u.department_name||"—")}</td>
+        <td>${u.is_active?'<span class="tag">启用</span>':'<span class="tag off">禁用</span>'}</td>
+        <td>${esc((u.last_login||"").replace("T"," ").slice(0,16))||"—"}</td>
+        <td class="row-actions">
+          <button class="btn sm" onclick="openUserModal(${u.id})">编辑</button>
+          ${delBtn}
+        </td></tr>`;
+      });
+    body.innerHTML=`<table style="margin-top:0"><thead><tr><th>ID</th><th>用户名</th><th>角色</th><th>部门</th><th>状态</th><th>最后登录</th><th>操作</th></tr></thead>
+      <tbody id="pb_users"></tbody></table>`;
+    paintTable($("#pb_users"), rows, "users");
+  }catch(e){ body.innerHTML=`<div class="empty">加载失败：${esc(e.message)}</div>`; }
+}
+async function openUserModal(id){
+  let u={username:"",role:"editor",is_active:true,department_id:null};
+  if(id){ try{ const all=await api("GET","/api/users"); u=all.find(x=>x.id===id)||u; }catch(e){ toast(e.message,true); return; } }
+  let depts=[];
+  try{ depts=await api("GET","/api/departments"); }catch(e){}
+  const roleOpts=["admin","editor","viewer"].map(r=>`<option value="${r}"${u.role===r?" selected":""}>${roleLabel(r)}</option>`).join("");
+  const deptOpts=`<option value="">— 未分配 —</option>`+depts.map(d=>`<option value="${d.id}"${u.department_id===d.id?" selected":""}>${esc(d.name)}</option>`).join("");
+  if(id){
+    openModal(`<h3>编辑用户 · ${esc(u.username)}</h3>
+      <div class="field"><label>部门</label><select id="u_dept">${deptOpts}</select></div>
+      <div class="field" style="margin-top:12px"><label>角色</label><select id="u_role">${roleOpts}</select></div>
+      <div class="field" style="margin-top:12px"><label>状态</label><select id="u_active"><option value="true"${u.is_active?" selected":""}>启用</option><option value="false"${!u.is_active?" selected":""}>禁用</option></select></div>
+      <div class="actions"><button class="btn ghost sm" onclick="closeModal()">取消</button>
+      <button class="btn sm" onclick="submitUser(${id})">保存</button>
+      <button class="btn danger sm" onclick="resetPwd(${id})">重置密码</button></div>`);
+  }else{
+    openModal(`<h3>新增用户</h3>
+      <div class="field"><label>用户名（3-50 位）</label><input id="u_username" value=""></div>
+      <div class="field" style="margin-top:12px"><label>初始密码（≥6 位）</label><input id="u_pwd" type="password" value=""></div>
+      <div class="field" style="margin-top:12px"><label>部门</label><select id="u_dept">${deptOpts}</select></div>
+      <div class="field" style="margin-top:12px"><label>角色</label><select id="u_role">${roleOpts}</select></div>
+      <div class="actions"><button class="btn ghost sm" onclick="closeModal()">取消</button>
+      <button class="btn sm" onclick="submitUser(null)">创建</button></div>`);
+  }
+}
+async function submitUser(id){
+  try{
+    if(id){
+      const payload={ role:$("#u_role").value, is_active:$("#u_active").value==="true",
+        department_id: $("#u_dept").value ? parseInt($("#u_dept").value) : null };
+      await api("PUT","/api/users/"+id,{body:payload});
+      toast("已保存"); closeModal(); loadUsers();
+    }else{
+      const payload={ username:$("#u_username").value.trim(), password:$("#u_pwd").value, role:$("#u_role").value,
+        department_id: $("#u_dept").value ? parseInt($("#u_dept").value) : null };
+      if(!payload.username){ toast("请输入用户名",true); return; }
+      if(!payload.password||payload.password.length<6){ toast("密码至少 6 位",true); return; }
+      await api("POST","/api/users",{body:payload});
+      toast("已创建"); closeModal(); loadUsers();
+    }
+  }catch(e){ toast(e.message,true); }
+}
+async function resetPwd(id){
+  const np = prompt("请输入新密码（≥6 位）：");
+  if(!np) return;
+  if(np.length<6){ toast("密码至少 6 位",true); return; }
+  try{ await api("POST","/api/users/"+id+"/reset-password",{body:{new_password:np}}); toast("密码已重置"); closeModal(); loadUsers(); }
+  catch(e){ toast(e.message,true); }
+}
+async function delUser(id,name){
+  if(!confirm(`确认删除用户「${name}」？管理员账号不可删除。`)) return;
+  try{ await api("DELETE","/api/users/"+id); toast("已删除"); loadUsers(); }
+  catch(e){ toast(e.message,true); }
+}
+
+/* ============================================================
+ * 模块：部门管理（RBAC，仅 admin 可见；树形，缩进表示层级）
+ * ============================================================ */
+async function renderDepartments(){
+  $("#moduleContent").innerHTML=`<div class="page-head"><h2>部门管理</h2>
+    <span class="hint">admin 专属 · 树形结构（缩进表示层级），顶级为「总公司」</span></div>
+    <div class="card">
+      <div class="card-tools"><button class="btn sm" onclick="openDeptModal(null)">+ 新增部门</button></div>
+      <div id="deptBody"><div class="empty">加载中…</div></div>
+    </div>`;
+  loadDepartments();
+}
+async function loadDepartments(){
+  const body=$("#deptBody"); body.innerHTML=`<div class="empty">加载中…</div>`;
+  try{
+    const list = await api("GET","/api/departments");
+    delete PAGER.depts;
+    const rows = list.map(d=>{
+        const pad=(d.level||0)*22;
+        return `<tr>
+          <td style="padding-left:${pad}px">${d.parent_id===0?`<b>${esc(d.name)}</b>`:esc(d.name)}</td>
+          <td>${esc(d.parent_name||"—（顶级）")}</td>
+          <td>${esc(d.leader||"")}</td>
+          <td>${esc(d.phone||"")}</td>
+          <td>${esc(d.email||"")}</td>
+          <td>${d.status?'<span class="tag">启用</span>':'<span class="tag off">禁用</span>'}</td>
+          <td class="row-actions">
+            <button class="btn sm" onclick="openDeptModal(${d.id})">编辑</button>
+            <button class="btn sm danger" onclick="delDept(${d.id},'${esc(d.name)}')">删除</button>
+          </td></tr>`;
+      });
+    body.innerHTML=`<table style="margin-top:0"><thead><tr><th>名称</th><th>上级部门</th><th>负责人</th><th>电话</th><th>邮箱</th><th>状态</th><th>操作</th></tr></thead>
+      <tbody id="pb_depts"></tbody></table>`;
+    paintTable($("#pb_depts"), rows, "depts");
+  }catch(e){ body.innerHTML=`<div class="empty">加载失败：${esc(e.message)}</div>`; }
+}
+async function openDeptModal(id){
+  let d={name:"",parent_id:0,leader:"",phone:"",email:"",sort_order:0,status:true};
+  let depts=[];
+  try{ depts=await api("GET","/api/departments"); }catch(e){}
+  if(id){ const hit=depts.find(x=>x.id===id); if(hit) d=hit; }
+  const parentOpts=`<option value="0">— 顶级（总公司）—</option>`+
+    depts.filter(x=>x.id!==id).map(x=>`<option value="${x.id}"${d.parent_id===x.id?" selected":""}>${esc(x.name)}</option>`).join("");
+  openModal(`<h3>${id?"编辑":"新建"}部门</h3>
+    <div class="field"><label>部门名称 *</label><input id="d_name" value="${esc(d.name)}"></div>
+    <div class="field" style="margin-top:12px"><label>上级部门</label><select id="d_parent">${parentOpts}</select></div>
+    <div class="grid two">
+      <div class="field" style="margin-top:12px"><label>负责人</label><input id="d_leader" value="${esc(d.leader||"")}"></div>
+      <div class="field" style="margin-top:12px"><label>电话</label><input id="d_phone" value="${esc(d.phone||"")}"></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label>邮箱</label><input id="d_email" value="${esc(d.email||"")}"></div>
+    <div class="grid two">
+      <div class="field" style="margin-top:12px"><label>排序</label><input id="d_sort" type="number" value="${d.sort_order??0}"></div>
+      <div class="field" style="margin-top:12px"><label>状态</label><select id="d_status"><option value="true"${d.status?" selected":""}>启用</option><option value="false"${!d.status?" selected":""}>禁用</option></select></div>
+    </div>
+    <div class="actions"><button class="btn ghost sm" onclick="closeModal()">取消</button>
+    <button class="btn sm" onclick="submitDept(${id})">保存</button></div>`);
+}
+async function submitDept(id){
+  const payload={
+    name:$("#d_name").value.trim(),
+    parent_id: parseInt($("#d_parent").value)||0,
+    leader:$("#d_leader").value.trim()||null,
+    phone:$("#d_phone").value.trim()||null,
+    email:$("#d_email").value.trim()||null,
+    sort_order: parseInt($("#d_sort").value)||0,
+    status: $("#d_status").value==="true",
+  };
+  if(!payload.name){ toast("请填写部门名称",true); return; }
+  try{
+    if(id) await api("PUT","/api/departments/"+id,{body:payload});
+    else await api("POST","/api/departments",{body:payload});
+    closeModal(); toast("已保存"); loadDepartments();
+  }catch(e){ toast(e.message,true); }
+}
+async function delDept(id,name){
+  if(!confirm(`确认删除部门「${name}」？顶级部门不可删；请先移除其子部门与下属用户。`)) return;
+  try{ await api("DELETE","/api/departments/"+id); toast("已删除"); loadDepartments(); }
+  catch(e){ toast(e.message,true); }
+}
+
+/* ---------- 模态框 ---------- */
+function openModal(html){ const mask=document.createElement("div"); mask.className="modal-mask"; mask.id="mask";
+  mask.innerHTML=`<div class="modal"><button class="close" onclick="closeModal()">×</button>${html}</div>`;
+  mask.addEventListener("click",e=>{ if(e.target===mask) closeModal(); });
+  document.body.appendChild(mask); }
+function closeModal(){ const m=$("#mask"); if(m) m.remove(); }
+
+/* ---------- 启动 ---------- */
+if(TOKEN){ enterApp(); }
+else{ $("#loginView").classList.remove("hidden"); }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal(); });
+</script>
+</body>
+</html>
